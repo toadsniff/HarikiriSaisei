@@ -1,0 +1,40 @@
+﻿# ROMs and copyrighted assets
+roms/
+_local_roms/
+*.nes
+*.fds
+*.ips
+*.bps
+*.ups
+*.sav
+
+# Local inventory and diagnostics
+_local_inventory/
+_local_builds/
+*.log
+
+# Build outputs
+build/
+builds/
+Release/
+Debug/
+CMakeFiles/
+CMakeCache.txt
+*.exe
+*.dll
+*.obj
+*.o
+*.pdb
+
+# Archives
+*.zip
+*.7z
+*.rar
+
+# Temporary and IDE files
+*.tmp
+*.bak
+*.cache
+.vs/
+.vscode/
+.idea/
