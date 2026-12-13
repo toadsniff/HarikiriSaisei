@@ -1,4 +1,5 @@
-﻿# Harikiri Saisei v0.2 - ROM-verified developer installer; Windows PowerShell 5.1
+﻿# HARIKIRI_ARTWORK_FREE_V1 - optional game artwork removed for public source distribution
+# Harikiri Saisei v0.2 - ROM-verified developer installer; Windows PowerShell 5.1
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -47,11 +48,23 @@ function Add-Input([int]$x,[int]$y,[int]$w,[int]$h,[bool]$readOnly){
  $t.ReadOnly=$readOnly;$form.Controls.Add($t)
  return $t
 }
-$heading=Add-Label 'HARIKIRI SAISEI  /  BASEBALL REVIVAL' 25 18 670 43 19 $true
-$heading.ForeColor=$cream
-$line=[Windows.Forms.Panel]::new();$line.SetBounds(25,68,668,2);$line.BackColor=$clay;$form.Controls.Add($line)
-$hint=Add-Label 'Select your ROM. The matching game will illuminate automatically.' 25 81 660 27 10
-$hint.ForeColor=[Drawing.ColorTranslator]::FromHtml('#D8DEE9')
+# HARIKIRI_TITLE_ONLY_V1 - no subtitle, Japanese text or secondary branding.
+# HARIKIRI_BILINGUAL_TITLE_V1
+$jpTitle=-join (@(0x30CF,0x30EA,0x30AD,0x30EA,0x518D,0x751F) | ForEach-Object {[char]$_})
+# HARIKIRI_FINAL_BILINGUAL_HEADER_V2 - title and explanatory copy only.
+$jpTitle=-join (@(0x30CF,0x30EA,0x30AD,0x30EA,0x518D,0x751F) | ForEach-Object {[char]$_})
+$heading=Add-Label ('HARIKIRI SAISEI '+$jpTitle) 25 6 670 37 19 $true
+$heading.ForeColor=[Drawing.ColorTranslator]::FromHtml('#F4F1EA')
+$subtitle=Add-Label 'JAPANESE FAMICOM BASEBALL - RECOMPILED FOR PC' 26 43 670 22 11 $true
+$subtitle.ForeColor=[Drawing.ColorTranslator]::FromHtml('#F5B942')
+$description=Add-Label "A native PC recompilation project dedicated to Japan's Kyuukyoku Harikiri baseball series." 26 67 670 21 9 $false
+$description.ForeColor=[Drawing.ColorTranslator]::FromHtml('#D8DEE9')
+$instructions=Add-Label 'Verify your ROM, compile the corresponding Windows build, and install your game.' 26 88 670 20 9 $false
+$instructions.ForeColor=[Drawing.ColorTranslator]::FromHtml('#7C8DA6')
+$line=[Windows.Forms.Panel]::new()
+$line.SetBounds(25,111,668,2)
+$line.BackColor=[Drawing.ColorTranslator]::FromHtml('#2D6A4F')
+$form.Controls.Add($line)
 $rosterTitle=Add-Label 'Install your game' 27 119 645 32 14 $true
 $rosterTitle.ForeColor=$cream
 $rosterRule=[Windows.Forms.Panel]::new()
@@ -111,20 +124,13 @@ function Highlight-Match {
  }
 }
 # High-resolution game cover panel
-$script:HarikiriCover = New-Object System.Windows.Forms.PictureBox
-$script:HarikiriCover.SetBounds(480,150,205,185)
-$script:HarikiriCover.SizeMode = [System.Windows.Forms.PictureBoxSizeMode]::Zoom
-$script:HarikiriCover.BorderStyle = [System.Windows.Forms.BorderStyle]::FixedSingle
-$script:HarikiriCover.BackColor = [System.Drawing.Color]::FromArgb(22,38,58)
-$script:HarikiriCover.Visible = $false
-$form.Controls.Add($script:HarikiriCover)
 $pick.Add_Click({
  $dlg=[Windows.Forms.OpenFileDialog]::new();$dlg.Filter='NES ROM (*.nes)|*.nes';$dlg.Title='Select your legally obtained Harikiri ROM'
  if($dlg.ShowDialog($form) -ne [Windows.Forms.DialogResult]::OK){return}
  $hash=(Get-FileHash -LiteralPath $dlg.FileName -Algorithm SHA256).Hash.ToLowerInvariant()
  $match=@($script:games|Where-Object{([string]$_.sha256).ToLowerInvariant() -eq $hash})
  if($match.Count -ne 1){$script:selected=$null;$script:verified=$false;$script:rom='';$romBox.Clear();$install.Enabled=$false;Highlight-Match;Show-Error "Unknown ROM revision. SHA-256: $hash";return}
- $script:selected=$match[0];$script:verified=$true;Show-HarikiriCover ([string]$script:selected.id);$script:rom=$dlg.FileName
+ $script:selected=$match[0];$script:verified=$true;$script:rom=$dlg.FileName
  $romBox.Text=$script:rom
  Set-Destination
  Highlight-Match
@@ -216,34 +222,7 @@ function Set-HarikiriActivity([bool]$active,[string]$message){
  else {Set-HarikiriProgress $script:HarikiriProgressValue $message}
 }
 # Cover callback: uses original JPEG, never an enlarged ICO thumbnail.
-function Show-HarikiriCover([string]$gameId){
- if($null -eq $script:HarikiriCover){return}
- if($null -ne $script:HarikiriCover.Image){
-  $previous=$script:HarikiriCover.Image
-  $script:HarikiriCover.Image=$null
-  $previous.Dispose()
- }
- $script:HarikiriCover.Visible=$false
- $names=@{
-  stadium='kyuukyoku harikiri stadium.jpeg'
-  stadium88='kyuukyoku harikiri stadium 88.jpeg'
-  heisei='kyuukyoku harikiri stadium heisei gannen ban.jpeg'
-  stadium3='kyuukyoku harikiri stadium III.jpeg'
-  koushien='kyuukyoku harikiri koshien.jpeg'
- }
- if(-not $names.ContainsKey($gameId)){return}
- $imagePath=Join-Path (Join-Path $script:root 'images\extra') $names[$gameId]
- if(-not(Test-Path -LiteralPath $imagePath)){
-  Write-Warning "Cover JPEG not found: $imagePath"
-  return
- }
- $image=[System.Drawing.Image]::FromFile($imagePath)
- try{$script:HarikiriCover.Image=[System.Drawing.Bitmap]::new($image)}
- finally{$image.Dispose()}
- $script:HarikiriCover.SizeMode=[System.Windows.Forms.PictureBoxSizeMode]::Zoom
- $script:HarikiriCover.Visible=$true
- $script:HarikiriCover.BringToFront()
-}
+
 # HARIKIRI_FINALIZE_PROGRESS_V3: optional shortcuts cannot invalidate a completed game install.
 function Add-HarikiriShortcuts([string]$gameName,[string]$installFolder){
  $launch=Join-Path $installFolder 'Start-Harikiri.exe'
@@ -265,8 +244,6 @@ function Add-HarikiriShortcuts([string]$gameName,[string]$installFolder){
    $shortcut.TargetPath=$launch
    $shortcut.WorkingDirectory=$installFolder
    $shortcut.Description='Start '+$gameName
-   $ico=Join-Path $installFolder 'game.ico'
-   if(Test-Path -LiteralPath $ico){$shortcut.IconLocation=$ico}
    $shortcut.Save()
   }catch{Write-Warning "Shortcut not created: $link ($($_.Exception.Message))"}
  }
@@ -394,16 +371,6 @@ nesrecomp_add_cycle_game(harikiri_$id ROM "$($script:rom.Replace('\','/'))" GAME
   $script:lastInstalledExe=Join-Path $target 'Start-Harikiri.exe'
   $script:lastInstalledFolder=$target
   Set-HarikiriProgress 95 'Files installed; finalizing...'
-    # HARIKIRI_POSTINSTALL_NULL_V1: optional cover copy must never fail installation.
-  $coverSource=$null
-  $coverId=[string]$script:selected.id
-  if($null -ne $script:HarikiriCovers -and $script:HarikiriCovers.ContainsKey($coverId)){
-   $coverFile=[string]$script:HarikiriCovers[$coverId]
-   if(-not [string]::IsNullOrWhiteSpace($coverFile)){
-    $coverSource=Join-Path (Join-Path $script:root 'images') $coverFile
-   }
-  }
-  if($coverSource -and (Test-Path -LiteralPath $coverSource)){Copy-Item -LiteralPath $coverSource -Destination (Join-Path $target 'game.ico')}
   Add-HarikiriShortcuts ([string]$script:selected.title) $target
   $doneMessage.Text=([string]$script:selected.title)+' installed successfully. Select Start game to play.'
   $donePanel.Visible=$true;$donePanel.BringToFront()
