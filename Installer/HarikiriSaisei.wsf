@@ -1,0 +1,10 @@
+<job id="HarikiriSaisei">
+<script language="JScript">
+var fso = new ActiveXObject("Scripting.FileSystemObject");
+var shell = new ActiveXObject("WScript.Shell");
+var ps = fso.BuildPath(fso.GetParentFolderName(WScript.ScriptFullName), "Install-HarikiriSaisei.ps1");
+if (!fso.FileExists(ps)) { WScript.Echo("Missing " + ps); WScript.Quit(2); }
+var command = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File "' + ps + '"';
+WScript.Quit(shell.Run(command, 0, true));
+</script>
+</job>

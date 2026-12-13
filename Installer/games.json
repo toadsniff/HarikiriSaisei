@@ -1,0 +1,7 @@
+[
+{"id":"stadium","title":"Kyuukyoku Harikiri Stadium","year":"1988","description":"The original Famicom baseball title.","sha256":"4a7025085629a62c4efea7a5e7985deaabc1e8df339fb6f65f8cd291b4105fa8"},
+{"id":"stadium88","title":"Kyuukyoku Harikiri Stadium '88","year":"1988","description":"Revised player-data edition of Harikiri Stadium.","sha256":"b7a5aeebc5efeda3d18ef9b33c7ec7ce0303233c2a494dc6ef42ad66720413a6"},
+{"id":"heisei","title":"Kyuukyoku Harikiri Stadium: Heisei Gannen Ban","year":"1989","description":"Heisei-era baseball edition.","sha256":"f6db54cc000dda70ab06c0153b3e957d89ea641e49d8e0b0cb0c7658af0f3da7"},
+{"id":"stadium3","title":"Kyuukyoku Harikiri Stadium 3","year":"1991","description":"Third numbered Stadium title.","sha256":"7d53ac6205f43e1f9060a3d0025193648a5890395059e4d764d6df3c1efd8856"},
+{"id":"koushien","title":"Kyuukyoku Harikiri Koushien","year":"1992","description":"High-school baseball installment.","sha256":"fa8d4c5f4a9064851ad1526427d32a0c709a6df57011e9317d2a582d1fa7d761"}
+]
