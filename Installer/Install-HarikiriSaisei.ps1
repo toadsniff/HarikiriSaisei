@@ -1,4 +1,85 @@
-﻿# HARIKIRI_ARTWORK_FREE_V1 - optional game artwork removed for public source distribution
+﻿# HARIKIRI_CORRUPT_LAUNCHER_REPAIR_V1
+# HARIKIRI_COMPACT_DESTINATION_V2: shared compact destination dialog.
+# HARIKIRI_NATIVE_PICKER_V1: native folder selection, no custom path-entry dialog.
+# HARIKIRI_NATIVE_PICKER_RESIZE_V1: original Windows picker, resized/centered once.
+function Show-HarikiriNativeFolderPicker([System.Windows.Forms.Form]$Owner,[string]$CurrentPath) {
+    if(-not ('HarikiriPickerWin32' -as [type])) {
+        Add-Type -TypeDefinition @"
+using System;
+using System.Text;
+using System.Runtime.InteropServices;
+public static class HarikiriPickerWin32 {
+ [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left,Top,Right,Bottom; }
+ public delegate bool EnumProc(IntPtr hwnd,IntPtr param);
+ [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc fn,IntPtr p);
+ [DllImport("user32.dll")] public static extern IntPtr GetWindow(IntPtr h,uint command);
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr h,StringBuilder s,int max);
+ [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h,out RECT r);
+ [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h,int x,int y,int w,int height,bool repaint);
+ [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h,out uint pid);
+ public static bool Position(IntPtr owner,int width,int height) {
+  if(owner==IntPtr.Zero)return false;
+  RECT parent; if(!GetWindowRect(owner,out parent))return false;
+  uint process=(uint)System.Diagnostics.Process.GetCurrentProcess().Id;
+  bool moved=false;
+  EnumWindows(delegate(IntPtr h,IntPtr p) {
+   if(moved || h==owner || GetWindow(h,4)!=owner)return true; // GW_OWNER
+   uint pid;GetWindowThreadProcessId(h,out pid);if(pid!=process)return true;
+   StringBuilder cls=new StringBuilder(64);GetClassName(h,cls,cls.Capacity);
+   if(cls.ToString()!="#32770")return true; // Windows native dialog class
+   int x=parent.Left+((parent.Right-parent.Left)-width)/2;
+   int y=parent.Top+((parent.Bottom-parent.Top)-height)/2;
+   x=Math.Max(0,Math.Min(x,System.Windows.Forms.Screen.FromHandle(owner).WorkingArea.Right-width));
+   y=Math.Max(0,Math.Min(y,System.Windows.Forms.Screen.FromHandle(owner).WorkingArea.Bottom-height));
+   moved=MoveWindow(h,x,y,width,height,true);
+   return !moved;
+  },IntPtr.Zero);
+  return moved;
+ }
+}
+"@ -ReferencedAssemblies @('System.Windows.Forms','System.Drawing')
+    }
+    $picker=New-Object System.Windows.Forms.FolderBrowserDialog
+    $picker.Description='Choose installation destination'
+    $picker.ShowNewFolderButton=$true
+    if(-not [string]::IsNullOrWhiteSpace($CurrentPath)) {
+        if(Test-Path -LiteralPath $CurrentPath -PathType Container){$picker.SelectedPath=$CurrentPath}
+        else {
+            $parent=Split-Path -Path $CurrentPath -Parent
+            if($parent -and (Test-Path -LiteralPath $parent -PathType Container)){$picker.SelectedPath=$parent}
+        }
+    }
+    $timer=New-Object System.Windows.Forms.Timer
+    $timer.Interval=100
+    $state=[pscustomobject]@{Attempts=0;Done=$false}
+    $timer.Add_Tick({
+        $state.Attempts++
+        if(-not $state.Done -and $null -ne $Owner -and -not $Owner.IsDisposed){
+            $state.Done=[HarikiriPickerWin32]::Position($Owner.Handle,660,480)
+        }
+        if($state.Done -or $state.Attempts -ge 30){$timer.Stop()}
+    }.GetNewClosure())
+    try {
+        $timer.Start()
+        if($null -ne $Owner){$result=$picker.ShowDialog($Owner)}
+        else{$result=$picker.ShowDialog()}
+        if($result -eq [System.Windows.Forms.DialogResult]::OK){return [string]$picker.SelectedPath}
+        return $null
+    } finally {$timer.Stop();$timer.Dispose();$picker.Dispose()}
+}
+
+# HARIKIRI_SHARED_V15_BETA: common five-game launcher identity.
+function Get-HarikiriLauncherName([string]$id) {
+    switch ($id) {
+        'stadium'   { return 'HarikiriStadium.exe' }
+        'stadium88' { return 'HarikiriStadium88.exe' }
+        'heisei'    { return 'HarikiriHeisei.exe' }
+        'stadium3'  { return 'HarikiriStadium3.exe' }
+        'koushien'  { return 'Koushien.exe' }
+        default     { throw "Unsupported game ID: $id" }
+    }
+}
+# HARIKIRI_ARTWORK_FREE_V1 - optional game artwork removed for public source distribution
 # Harikiri Saisei v0.2 - ROM-verified developer installer; Windows PowerShell 5.1
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Windows.Forms
@@ -59,7 +140,7 @@ $subtitle=Add-Label 'JAPANESE FAMICOM BASEBALL - RECOMPILED FOR PC' 26 43 670 22
 $subtitle.ForeColor=[Drawing.ColorTranslator]::FromHtml('#F5B942')
 $description=Add-Label "A native PC recompilation project dedicated to Japan's Kyuukyoku Harikiri baseball series." 26 67 670 21 9 $false
 $description.ForeColor=[Drawing.ColorTranslator]::FromHtml('#D8DEE9')
-$instructions=Add-Label 'Verify your ROM, compile the corresponding Windows build, and install your game.' 26 88 670 20 9 $false
+$instructions=Add-Label 'STEP 1  Select ROM   >   STEP 2  Choose destination   >   STEP 3  Build + Install' 26 88 670 20 9 $true
 $instructions.ForeColor=[Drawing.ColorTranslator]::FromHtml('#7C8DA6')
 $line=[Windows.Forms.Panel]::new()
 $line.SetBounds(25,111,668,2)
@@ -86,10 +167,16 @@ for($i=0;$i -lt $script:games.Count;$i++){
  $script:rows[[string]$game.id]=$row
 }
 $pick=Add-Button 'SELECT YOUR ROM' 27 341 174 37
+# HARIKIRI_ROM_VISUAL_SAFE_V2 - visual styling only; existing click handler retained.
+$pick.BackColor=[Drawing.ColorTranslator]::FromHtml('#2D6A4F')
+$pick.ForeColor=[Drawing.Color]::White
+$pick.FlatAppearance.BorderColor=[Drawing.ColorTranslator]::FromHtml('#52D697')
+$pick.FlatAppearance.BorderSize=2
 $romBox=Add-Input 211 345 481 30 $true
 $destLabel=Add-Label 'INSTALL DESTINATION' 27 391 320 24 10 $true
 $dest=Add-Input 27 419 540 30 $false
 $choose=Add-Button 'CHOOSE...' 578 416 114 36
+$choose.Enabled=$false # HARIKIRI_CHOOSE_GATE_V2
 $install=Add-Button 'BUILD + INSTALL' 27 470 206 43
 $install.BackColor=$cream;$install.ForeColor=$night;$install.Enabled=$false
 $status=Add-Label 'Ready. Select a ROM to begin.' 250 473 442 53 10
@@ -129,17 +216,27 @@ $pick.Add_Click({
  if($dlg.ShowDialog($form) -ne [Windows.Forms.DialogResult]::OK){return}
  $hash=(Get-FileHash -LiteralPath $dlg.FileName -Algorithm SHA256).Hash.ToLowerInvariant()
  $match=@($script:games|Where-Object{([string]$_.sha256).ToLowerInvariant() -eq $hash})
- if($match.Count -ne 1){$script:selected=$null;$script:verified=$false;$script:rom='';$romBox.Clear();$install.Enabled=$false;Highlight-Match;Show-Error "Unknown ROM revision. SHA-256: $hash";return}
+ if($match.Count -ne 1){$script:selected=$null;$script:verified=$false;$script:rom='';$romBox.Clear();$install.Enabled=$false;$choose.Enabled=$false;Highlight-Match;Show-Error "Unknown ROM revision. SHA-256: $hash";return}
  $script:selected=$match[0];$script:verified=$true;$script:rom=$dlg.FileName
  $romBox.Text=$script:rom
  Set-Destination
+  Update-HarikiriDestinationPreview
  Highlight-Match
- $install.Enabled=(-not [string]::IsNullOrWhiteSpace($dest.Text))
+ $choose.Enabled=$true
+  $install.Enabled=(-not [string]::IsNullOrWhiteSpace($dest.Text))
  Set-Status ('ROM VERIFIED: '+[string]$script:selected.title)
 })
 $choose.Add_Click({
- $dlg=[Windows.Forms.FolderBrowserDialog]::new();$dlg.Description='Choose installation destination'
- if($dlg.ShowDialog($form) -eq [Windows.Forms.DialogResult]::OK){$dest.Text=$dlg.SelectedPath}
+
+    $pickedPath=Show-HarikiriNativeFolderPicker -Owner $form -CurrentPath $dest.Text
+    if($null -ne $pickedPath){
+        $script:destinationUpdating=$true
+        try { $dest.Text=$pickedPath }
+        finally { $script:destinationUpdating=$false }
+        if($script:destinationCheckbox.Checked -and $null -ne $script:selected){
+            Update-HarikiriDestinationPreview -selectedParent $pickedPath
+        }
+    }
 })
 $dest.Add_TextChanged({$install.Enabled=($script:verified -and -not $script:busy -and -not [string]::IsNullOrWhiteSpace($dest.Text))})
 # Clean completion actions replace Yes/No/Cancel message boxes.
@@ -175,8 +272,16 @@ $script:lastInstalledFolder=''
 $startGame.Add_Click({
  try{
   if(-not (Test-Path -LiteralPath $script:lastInstalledExe)){throw 'Installed game executable is missing.'}
-  if(-not (Test-Path -LiteralPath (Join-Path $script:lastInstalledFolder 'SDL2.dll'))){throw 'SDL2.dll is missing. Cannot start this installation.'}
-  Start-Process -FilePath (Join-Path $script:lastInstalledFolder 'Harikiri Settings.exe') -WorkingDirectory $script:lastInstalledFolder
+  if(-not (Test-Path -LiteralPath (Join-Path $script:lastInstalledFolder 'runtime\SDL2.dll'))){throw 'SDL2.dll is missing. Cannot start this installation.'}
+  # HARIKIRI_MINIMIZE_ON_START_V1: release foreground before launching settings/game.
+$form.WindowState=[System.Windows.Forms.FormWindowState]::Minimized
+try {
+    Start-Process -FilePath (Join-Path $script:lastInstalledFolder 'DisplaySettings.exe') -WorkingDirectory $script:lastInstalledFolder -ErrorAction Stop
+} catch {
+    $form.WindowState=[System.Windows.Forms.FormWindowState]::Normal
+    $form.Activate()
+    throw
+}
  }catch{Show-Error $_.Exception.Message}
 })
 $another.Add_Click({
@@ -225,7 +330,7 @@ function Set-HarikiriActivity([bool]$active,[string]$message){
 
 # HARIKIRI_FINALIZE_PROGRESS_V3: optional shortcuts cannot invalidate a completed game install.
 function Add-HarikiriShortcuts([string]$gameName,[string]$installFolder){
- $launch=Join-Path $installFolder 'Start-Harikiri.exe'
+ $launch=Join-Path $installFolder (Get-HarikiriLauncherName ([string]$script:selected.id))
  if(-not(Test-Path -LiteralPath $launch)){Write-Warning 'Game launcher missing; no shortcuts created.';return}
  $shell=New-Object -ComObject WScript.Shell
  $targets=@()
@@ -272,15 +377,91 @@ function Invoke-CMake([string[]]$CMakeArguments,[string]$log){
  }
  $p.Refresh();$exit=[int]$p.ExitCode;$p.Dispose();return $exit
 }
+# HARIKIRI_SIMPLE_DESTINATION_V3 - checkbox means auto-name; typing means manual.
+$script:destinationUpdating=$false
+$script:lastSuggestedName=''
+$script:destinationCheckbox=[Windows.Forms.CheckBox]::new()
+$script:destinationCheckbox.Text='Create suggested game folder'
+$script:destinationCheckbox.Checked=$true
+$script:destinationCheckbox.AutoSize=$true
+$script:destinationCheckbox.ForeColor=[Drawing.ColorTranslator]::FromHtml('#D8DEE9')
+$script:destinationCheckbox.BackColor=$form.BackColor
+$script:destinationCheckbox.SetBounds(350,390,340,24)
+$form.Controls.Add($script:destinationCheckbox)
+$script:destinationCheckbox.BringToFront()
+$form.Add_Shown({$script:destinationCheckbox.BringToFront()})
+function Get-HarikiriGameFolderName {
+ if(-not $script:selected){return ''}
+ return (([string]$script:selected.title -replace '[\\/:*?"<>|]','_').Trim().TrimEnd('.'))
+}
+function Get-HarikiriParent([string]$inputPath){
+ $path=[IO.Path]::GetFullPath($inputPath.Trim())
+ $driveRoot=[IO.Path]::GetPathRoot($path)
+ if($path.Length -gt $driveRoot.Length){$path=$path.TrimEnd('\')}
+ $name=Get-HarikiriGameFolderName
+ # Strip the selected game's suffix and the previous game's suffix, once each.
+ for($n=0;$n -lt 3;$n++){
+  $leaf=[IO.Path]::GetFileName($path)
+  if(($name -and $leaf.Equals($name,[StringComparison]::OrdinalIgnoreCase)) -or
+     ($script:lastSuggestedName -and $leaf.Equals($script:lastSuggestedName,[StringComparison]::OrdinalIgnoreCase))){
+   $path=[IO.Path]::GetDirectoryName($path)
+  }else{break}
+ }
+ return $path
+}
+function Update-HarikiriDestinationPreview([string]$selectedParent=''){
+ if($script:destinationUpdating -or -not $script:destinationCheckbox.Checked){return}
+ $name=Get-HarikiriGameFolderName
+ if(-not $name){return}
+ $inputPath=if($selectedParent){$selectedParent}else{$dest.Text}
+ if([string]::IsNullOrWhiteSpace($inputPath)){return}
+ $parent=Get-HarikiriParent $inputPath
+ $script:destinationUpdating=$true
+ try{
+  $dest.Text=Join-Path $parent $name
+  $script:lastSuggestedName=$name
+ }finally{$script:destinationUpdating=$false}
+}
+# TextBox.Focused identifies a user typing, not a CHOOSE... button update.
+$dest.Add_TextChanged({
+ if($script:destinationUpdating){return}
+ if($dest.Focused -and $script:destinationCheckbox.Checked){
+  $script:destinationUpdating=$true
+  try{$script:destinationCheckbox.Checked=$false}
+  finally{$script:destinationUpdating=$false}
+ }elseif($script:destinationCheckbox.Checked){
+  Update-HarikiriDestinationPreview
+ }
+})
+$script:destinationCheckbox.Add_CheckedChanged({
+ if($script:destinationUpdating){return}
+ if($script:destinationCheckbox.Checked){Update-HarikiriDestinationPreview}
+})
+# CHOOSE... updates the textbox while focus is on the browse button.
+# It is therefore auto-suffixed if checked; manual typing leaves the path alone.
+Update-HarikiriDestinationPreview
 $install.Add_Click({
  if($script:busy -or -not $script:rom -or -not $script:selected -or -not $script:verified){return}
- $script:busy=$true;$install.Enabled=$false;$pick.Enabled=$false
+ $script:busy=$true;$install.Enabled=$false;$pick.Enabled=$false;$choose.Enabled=$false;$dest.Enabled=$false;$script:destinationCheckbox.Enabled=$false # HARIKIRI_INSTALL_CONTROLS_LOCK_V2
  Set-HarikiriProgress 0 'Starting installation...'
  try{
   $id=$script:selected.id
-  if((Get-FileHash -LiteralPath $script:rom -Algorithm SHA256).Hash.ToLowerInvariant() -ne $script:selected.sha256){throw 'ROM changed after verification.'}
-  $target=[IO.Path]::GetFullPath($dest.Text.Trim())
-  $exe=Join-Path $target ("harikiri_$id.exe")
+if((Get-FileHash -LiteralPath $script:rom -Algorithm SHA256).Hash.ToLowerInvariant() -ne $script:selected.sha256){throw 'ROM changed after verification.'}
+     # HARIKIRI_SIMPLE_DESTINATION_V3 - displayed textbox is the final destination.
+   if($script:destinationCheckbox.Checked){Update-HarikiriDestinationPreview}
+   if([string]::IsNullOrWhiteSpace($dest.Text)){throw 'Choose an installation destination.'}
+   $target=[IO.Path]::GetFullPath($dest.Text.Trim())
+   # Never append the game name a second time during installation.
+   $existingFolder=Test-Path -LiteralPath $target -PathType Container
+   if($existingFolder){
+    $answer=[Windows.Forms.MessageBox]::Show($form,"The destination folder already exists:`r`n$target`r`n`r`nContinue using this folder? Existing files will not be overwritten.",'Existing game folder','YesNo','Question')
+    if($answer -ne [Windows.Forms.DialogResult]::Yes){return}
+    if(@(Get-ChildItem -LiteralPath $target -Force).Count -gt 0){
+     [Windows.Forms.MessageBox]::Show($form,"The selected folder contains files. Choose an empty folder or enable Create suggested game folder.`r`n`r`n$target",'Folder not empty','OK','Warning')|Out-Null
+     return
+    }
+   }
+   $exe=Join-Path $target (Get-HarikiriLauncherName ([string]$id)) # HARIKIRI_DESTINATION_REPAIR_V1
   # HARIKIRI_EXISTING_INSTALL_V1 - handle existing installs before recompiling.
   if(Test-Path -LiteralPath $exe){
    $choice=[Windows.Forms.MessageBox]::Show(
@@ -292,9 +473,16 @@ $install.Add_Click({
    if($choice -eq [Windows.Forms.DialogResult]::Yes){
     Start-Process -FilePath 'explorer.exe' -ArgumentList ('"'+$target+'"')
    } elseif($choice -eq [Windows.Forms.DialogResult]::No){
-    $picker=[Windows.Forms.FolderBrowserDialog]::new()
-    $picker.Description='Choose a different, empty installation folder'
-    if($picker.ShowDialog($form) -eq [Windows.Forms.DialogResult]::OK){$dest.Text=$picker.SelectedPath}
+
+    $pickedPath=Show-HarikiriNativeFolderPicker -Owner $form -CurrentPath $dest.Text
+    if($null -ne $pickedPath){
+        $script:destinationUpdating=$true
+        try { $dest.Text=$pickedPath }
+        finally { $script:destinationUpdating=$false }
+        if($script:destinationCheckbox.Checked -and $null -ne $script:selected){
+            Update-HarikiriDestinationPreview -selectedParent $pickedPath
+        }
+    }
    }
    return
   }
@@ -306,7 +494,7 @@ $install.Add_Click({
     return
    }
   }
-  $module=Join-Path (Split-Path $script:root -Parent) 'nesrecomp\runner\cyc\project.cmake'
+     $module=Join-Path (Split-Path $script:root -Parent) 'nesrecomp\runner\cyc\project.cmake'
   if(-not(Test-Path -LiteralPath $module)){throw 'NESRecomp developer toolchain not found beside HarikiriSaisei.'}
   if(-not(Get-Command cmake.exe -ErrorAction SilentlyContinue)){throw 'CMake not installed or not on PATH.'}
   $stage=Join-Path $script:root ('_local_builds\install-'+[guid]::NewGuid().ToString('N'))
@@ -342,13 +530,18 @@ nesrecomp_add_cycle_game(harikiri_$id ROM "$($script:rom.Replace('\','/'))" GAME
   }
   $installStage=Join-Path $stage 'install-staging'
   New-Item -ItemType Directory -Path $installStage -Force|Out-Null
-  $stageExe=Join-Path $installStage ("harikiri_$id.exe")
+  $runtimeStage=Join-Path $installStage 'runtime'
+  New-Item -ItemType Directory -Path $runtimeStage -Force | Out-Null
+  $stageExe=Join-Path $runtimeStage 'runtime.exe'
   Copy-Item -LiteralPath $built.FullName -Destination $stageExe
-  foreach($dll in $runtime){Copy-Item -LiteralPath $dll.FullName -Destination (Join-Path $installStage $dll.Name) -Force}
-  if(-not(Test-Path -LiteralPath (Join-Path $installStage 'SDL2.dll'))){throw 'SDL2.dll staging failed.'}
+  foreach($dll in $runtime){Copy-Item -LiteralPath $dll.FullName -Destination (Join-Path $runtimeStage $dll.Name) -Force}
+  if(-not(Test-Path -LiteralPath (Join-Path $runtimeStage 'SDL2.dll'))){throw 'SDL2.dll staging failed.'}
+  # Installation-root configuration; runtime working directory remains the root.
+  @('[Display]','Fullscreen = 0','WindowScale = 3','[Launcher]','SkipLauncher = 1') |
+      Set-Content -LiteralPath (Join-Path $installStage 'config.ini') -Encoding ASCII
   # Embed the user's verified ROM in a private launcher, so no external ROM path is needed after install.
   $portableBuilder=Join-Path $script:base 'Build-PortableLauncher.ps1'
-  $launcherStage=Join-Path $installStage 'Start-Harikiri.exe'
+  $launcherStage=Join-Path $installStage (Get-HarikiriLauncherName ([string]$id))
   & $portableBuilder -RomPath $script:rom -NativeExe $stageExe -OutputExe $launcherStage -ExpectedSHA256 ([string]$script:selected.sha256) -GameTitle ([string]$script:selected.title) | Out-Null
   if(-not(Test-Path -LiteralPath $launcherStage)){throw 'Self-contained launcher was not created. Installation stopped.'}
 
@@ -362,16 +555,40 @@ nesrecomp_add_cycle_game(harikiri_$id ROM "$($script:rom.Replace('\','/'))" GAME
   foreach($file in @(Get-ChildItem -LiteralPath $installStage -File)){
    Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $target $file.Name) -ErrorAction Stop
   }
-  if(-not(Test-Path -LiteralPath (Join-Path $target 'SDL2.dll'))){throw 'Installed runtime validation failed.'}
-  if(-not(Test-Path -LiteralPath (Join-Path $target 'Start-Harikiri.exe'))){throw 'Installed portable launcher missing.'}
-  if(-not(Test-Path -LiteralPath (Join-Path $target 'Harikiri Settings.exe'))){throw 'Installed Settings executable missing.'}
-  $installedExe=Join-Path $target ("harikiri_$id.exe")
+  Copy-Item -LiteralPath $runtimeStage -Destination (Join-Path $target 'runtime') -Recurse -ErrorAction Stop
+  if(-not(Test-Path -LiteralPath (Join-Path $target 'runtime\SDL2.dll'))){throw 'Installed runtime validation failed.'}
+  if(-not(Test-Path -LiteralPath (Join-Path $target (Get-HarikiriLauncherName ([string]$id))))){throw 'Installed portable launcher missing.'}
+  if(-not(Test-Path -LiteralPath (Join-Path $target 'DisplaySettings.exe'))){throw 'Installed Settings executable missing.'}
+  $installedExe=Join-Path $target 'runtime\runtime.exe'
   if((Get-FileHash -LiteralPath $installedExe -Algorithm SHA256).Hash.ToLowerInvariant() -ne $hash){throw 'Installed executable hash mismatch.'}
   @{game=$id;romSHA256=[string]$script:selected.sha256;exeSHA256=$hash;gameplayVerified=$false;runtimeFiles=@($runtime|ForEach-Object{$_.Name})} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $target 'installation.json') -Encoding UTF8
-  $script:lastInstalledExe=Join-Path $target 'Start-Harikiri.exe'
+  $script:lastInstalledExe=Join-Path $target (Get-HarikiriLauncherName ([string]$id))
   $script:lastInstalledFolder=$target
   Set-HarikiriProgress 95 'Files installed; finalizing...'
   Add-HarikiriShortcuts ([string]$script:selected.title) $target
+    # HARIKIRI_KOSHIEN_13FD_PRIVATE_V1: verified private first-boot candidate.
+  # This candidate is NOT included in public source distributions.
+  if ([string]$script:selected.id -eq 'koushien') {
+      $candidate = Join-Path $script:root '_local_inventory\koshien-divergence\installer-private-candidate\game.sav.template.bin'
+      $expectedCandidateHash = 'e375e34eba8891301418c416aec1ae0b32feaf9c8d4ccbcc0ced9f02d7d45d1c'
+      if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) { throw 'Private Koshien seed missing; installation not complete.' }
+      $bytes = [IO.File]::ReadAllBytes($candidate)
+      if ($bytes.Length -ne 5120 -or (Get-FileHash -LiteralPath $candidate -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expectedCandidateHash) {
+          throw 'Private Koshien seed failed verification.'
+      }
+      if ($bytes[0x13FD] -ne 0) { throw 'Unexpected original Koshien marker; refusing patch.' }
+      $bytes[0x13FD] = 0x4B
+      $saveFolder = Join-Path $target 'runtime\saves' # HARIKIRI_KOSHIEN_V141_SAVE_PATH
+      $savePath = Join-Path $saveFolder 'game.sav'
+      if (-not (Test-Path -LiteralPath $savePath -PathType Leaf)) {
+          if (-not (Test-Path -LiteralPath $saveFolder -PathType Container)) {
+              New-Item -ItemType Directory -Path $saveFolder -ErrorAction Stop | Out-Null
+          }
+          $stream = [IO.File]::Open($savePath,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+          try { $stream.Write($bytes,0,$bytes.Length) } finally { $stream.Dispose() }
+          if ((Get-Item -LiteralPath $savePath).Length -ne 5120 -or ([IO.File]::ReadAllBytes($savePath))[0x13FD] -ne 0x4B) { throw 'Koshien runtime save verification failed.' }
+      }
+  }
   $doneMessage.Text=([string]$script:selected.title)+' installed successfully. Select Start game to play.'
   $donePanel.Visible=$true;$donePanel.BringToFront()
   Set-HarikiriActivity $false 'Installation complete.'
@@ -387,6 +604,6 @@ nesrecomp_add_cycle_game(harikiri_$id ROM "$($script:rom.Replace('\','/'))" GAME
  Set-HarikiriStripe $false
  Show-Error "$detail`r`n`r`nError log: $log"
 }
- finally{$script:busy=$false;$pick.Enabled=$true;if($script:rom){$install.Enabled=$true}}
+ finally{$script:busy=$false;$dest.Enabled=$true;$script:destinationCheckbox.Enabled=$true;$choose.Enabled=($script:verified -and $null -ne $script:selected);$pick.Enabled=$true;if($script:rom){$install.Enabled=$true}}
 })
 [void]$form.ShowDialog()

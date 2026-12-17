@@ -1,0 +1,2637 @@
+{
+  "title": "Harikiri Saisei Koshien 100-hypothesis prospective graph",
+  "interpretation": "100 testable hypotheses, not 100 proven facts or predictive probabilities",
+  "evidence_baseline": {
+    "same_rom": "fa8d4c5f4a9064851ad1526427d32a0c709a6df57011e9317d2a582d1fa7d761",
+    "native_exe": "4e3f22e5d4435c73132a566a0ec778e4aa017121ef446c1e8588c8b54dc4b216",
+    "frames": 240,
+    "first_divergence": null,
+    "input_replay": false,
+    "native_recompiled_cycle_pct": 95.7
+  },
+  "nodes": [
+    {
+      "id": "T01",
+      "type": "track",
+      "label": "Input & replay",
+      "evidence": "Workstream defined; branch hypotheses unverified."
+    },
+    {
+      "id": "H001",
+      "type": "hypothesis",
+      "label": "Controller A mapping differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X001",
+      "type": "test",
+      "label": "Compare A key mapping and event logs",
+      "status": "not executed"
+    },
+    {
+      "id": "H002",
+      "type": "hypothesis",
+      "label": "Start mapping differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X002",
+      "type": "test",
+      "label": "Compare Start edge in native and reference",
+      "status": "not executed"
+    },
+    {
+      "id": "H003",
+      "type": "hypothesis",
+      "label": "Input focus is lost",
+      "status": "unverified"
+    },
+    {
+      "id": "X003",
+      "type": "test",
+      "label": "Record focus and input polling when overlay closes",
+      "status": "not executed"
+    },
+    {
+      "id": "H004",
+      "type": "hypothesis",
+      "label": "Input latch timing differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X004",
+      "type": "test",
+      "label": "Trace $4016 writes and $4016/$4017 reads",
+      "status": "not executed"
+    },
+    {
+      "id": "H005",
+      "type": "hypothesis",
+      "label": "Held versus edge-triggered button",
+      "status": "unverified"
+    },
+    {
+      "id": "X005",
+      "type": "test",
+      "label": "Replay one-frame pulse and sustained press",
+      "status": "not executed"
+    },
+    {
+      "id": "H006",
+      "type": "hypothesis",
+      "label": "Controller port selection differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X006",
+      "type": "test",
+      "label": "Compare port 1 and port 2 reads",
+      "status": "not executed"
+    },
+    {
+      "id": "H007",
+      "type": "hypothesis",
+      "label": "Input replay format misread",
+      "status": "unverified"
+    },
+    {
+      "id": "X007",
+      "type": "test",
+      "label": "Validate --input syntax using existing NESRecomp tests",
+      "status": "not executed"
+    },
+    {
+      "id": "H008",
+      "type": "hypothesis",
+      "label": "Input is ignored during message",
+      "status": "unverified"
+    },
+    {
+      "id": "X008",
+      "type": "test",
+      "label": "Trace game input gate RAM state",
+      "status": "not executed"
+    },
+    {
+      "id": "H009",
+      "type": "hypothesis",
+      "label": "Keyboard and gamepad diverge",
+      "status": "unverified"
+    },
+    {
+      "id": "X009",
+      "type": "test",
+      "label": "Compare input byte stream for both devices",
+      "status": "not executed"
+    },
+    {
+      "id": "H010",
+      "type": "hypothesis",
+      "label": "Menu overlay consumes key",
+      "status": "unverified"
+    },
+    {
+      "id": "X010",
+      "type": "test",
+      "label": "Compare Esc-close followed by A in both modes",
+      "status": "not executed"
+    },
+    {
+      "id": "T02",
+      "type": "track",
+      "label": "Native code generation",
+      "evidence": "Workstream defined; branch hypotheses unverified."
+    },
+    {
+      "id": "H011",
+      "type": "hypothesis",
+      "label": "Indirect jump target missing",
+      "status": "unverified"
+    },
+    {
+      "id": "X011",
+      "type": "test",
+      "label": "Inspect generated dispatch and missed-target logs",
+      "status": "not executed"
+    },
+    {
+      "id": "H012",
+      "type": "hypothesis",
+      "label": "Dynamic bank target stale",
+      "status": "unverified"
+    },
+    {
+      "id": "X012",
+      "type": "test",
+      "label": "Compare mapper bank and native dispatch target",
+      "status": "not executed"
+    },
+    {
+      "id": "H013",
+      "type": "hypothesis",
+      "label": "6502 status flag mismatch",
+      "status": "unverified"
+    },
+    {
+      "id": "X013",
+      "type": "test",
+      "label": "Trace P around first divergence",
+      "status": "not executed"
+    },
+    {
+      "id": "H014",
+      "type": "hypothesis",
+      "label": "Stack pointer differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X014",
+      "type": "test",
+      "label": "Compare S and stack page around event",
+      "status": "not executed"
+    },
+    {
+      "id": "H015",
+      "type": "hypothesis",
+      "label": "NMI code path differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X015",
+      "type": "test",
+      "label": "Trace NMI entry and return",
+      "status": "not executed"
+    },
+    {
+      "id": "H016",
+      "type": "hypothesis",
+      "label": "Branch cycle timing differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X016",
+      "type": "test",
+      "label": "Compare branch-taken cycles",
+      "status": "not executed"
+    },
+    {
+      "id": "H017",
+      "type": "hypothesis",
+      "label": "Self-modifying RAM code untracked",
+      "status": "unverified"
+    },
+    {
+      "id": "X017",
+      "type": "test",
+      "label": "Inspect RAM-code captures",
+      "status": "not executed"
+    },
+    {
+      "id": "H018",
+      "type": "hypothesis",
+      "label": "ROM dispatch fallback masks defect",
+      "status": "unverified"
+    },
+    {
+      "id": "X018",
+      "type": "test",
+      "label": "Compare dispatch misses around event",
+      "status": "not executed"
+    },
+    {
+      "id": "H019",
+      "type": "hypothesis",
+      "label": "Native state synchronization differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X019",
+      "type": "test",
+      "label": "Compare interpreter/native transition state",
+      "status": "not executed"
+    },
+    {
+      "id": "H020",
+      "type": "hypothesis",
+      "label": "Generated source stale against ROM",
+      "status": "unverified"
+    },
+    {
+      "id": "X020",
+      "type": "test",
+      "label": "Hash generated artifacts and verified ROM",
+      "status": "not executed"
+    },
+    {
+      "id": "T03",
+      "type": "track",
+      "label": "Mapper 82 & banking",
+      "evidence": "Koshien verified Mapper 82 Taito X1-017."
+    },
+    {
+      "id": "H021",
+      "type": "hypothesis",
+      "label": "PRG bank selection diverges",
+      "status": "unverified"
+    },
+    {
+      "id": "X021",
+      "type": "test",
+      "label": "Trace Taito X1-017 PRG register writes",
+      "status": "not executed"
+    },
+    {
+      "id": "H022",
+      "type": "hypothesis",
+      "label": "CHR bank selection diverges",
+      "status": "unverified"
+    },
+    {
+      "id": "X022",
+      "type": "test",
+      "label": "Compare CHR bank map and PPU fetches",
+      "status": "not executed"
+    },
+    {
+      "id": "H023",
+      "type": "hypothesis",
+      "label": "Mapper RAM window differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X023",
+      "type": "test",
+      "label": "Compare $6000-$7FFF read/write mapping",
+      "status": "not executed"
+    },
+    {
+      "id": "H024",
+      "type": "hypothesis",
+      "label": "Mapper register write missed",
+      "status": "unverified"
+    },
+    {
+      "id": "X024",
+      "type": "test",
+      "label": "Trace $7EF0-$7EFF writes",
+      "status": "not executed"
+    },
+    {
+      "id": "H025",
+      "type": "hypothesis",
+      "label": "Mirroring mode differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X025",
+      "type": "test",
+      "label": "Compare nametable mapping after writes",
+      "status": "not executed"
+    },
+    {
+      "id": "H026",
+      "type": "hypothesis",
+      "label": "Bank wrap differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X026",
+      "type": "test",
+      "label": "Test boundary bank values using existing mapper_test",
+      "status": "not executed"
+    },
+    {
+      "id": "H027",
+      "type": "hypothesis",
+      "label": "Power-on bank state differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X027",
+      "type": "test",
+      "label": "Compare initial mapper registers",
+      "status": "not executed"
+    },
+    {
+      "id": "H028",
+      "type": "hypothesis",
+      "label": "Bank switch invalidates native cache incorrectly",
+      "status": "unverified"
+    },
+    {
+      "id": "X028",
+      "type": "test",
+      "label": "Compare bank epoch/guard after writes",
+      "status": "not executed"
+    },
+    {
+      "id": "H029",
+      "type": "hypothesis",
+      "label": "Mapper subvariant differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X029",
+      "type": "test",
+      "label": "Compare parsed cart metadata and known-dump correction",
+      "status": "not executed"
+    },
+    {
+      "id": "H030",
+      "type": "hypothesis",
+      "label": "Mapper 80/82 shared fix causes regression",
+      "status": "unverified"
+    },
+    {
+      "id": "X030",
+      "type": "test",
+      "label": "Run both mapper-family fixtures after any patch",
+      "status": "not executed"
+    },
+    {
+      "id": "T04",
+      "type": "track",
+      "label": "PPU, palette & display",
+      "evidence": "Workstream defined; branch hypotheses unverified."
+    },
+    {
+      "id": "H031",
+      "type": "hypothesis",
+      "label": "PPU status polling differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X031",
+      "type": "test",
+      "label": "Trace $2002 reads and vblank timing",
+      "status": "not executed"
+    },
+    {
+      "id": "H032",
+      "type": "hypothesis",
+      "label": "CHR decode mismatch",
+      "status": "unverified"
+    },
+    {
+      "id": "X032",
+      "type": "test",
+      "label": "Compare tile bytes and decoded patterns",
+      "status": "not executed"
+    },
+    {
+      "id": "H033",
+      "type": "hypothesis",
+      "label": "Palette RAM write differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X033",
+      "type": "test",
+      "label": "Trace $3F00-$3F1F writes",
+      "status": "not executed"
+    },
+    {
+      "id": "H034",
+      "type": "hypothesis",
+      "label": "Sprite zero hit differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X034",
+      "type": "test",
+      "label": "Compare sprite-zero flag at decision",
+      "status": "not executed"
+    },
+    {
+      "id": "H035",
+      "type": "hypothesis",
+      "label": "NMI timing differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X035",
+      "type": "test",
+      "label": "Compare frame NMI cycles",
+      "status": "not executed"
+    },
+    {
+      "id": "H036",
+      "type": "hypothesis",
+      "label": "OAM DMA differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X036",
+      "type": "test",
+      "label": "Compare $4014 DMA source and OAM",
+      "status": "not executed"
+    },
+    {
+      "id": "H037",
+      "type": "hypothesis",
+      "label": "Screen message is graphical corruption",
+      "status": "unverified"
+    },
+    {
+      "id": "X037",
+      "type": "test",
+      "label": "Compare tilemap versus reference glyphs",
+      "status": "not executed"
+    },
+    {
+      "id": "H038",
+      "type": "hypothesis",
+      "label": "Frame presentation masks progression",
+      "status": "unverified"
+    },
+    {
+      "id": "X038",
+      "type": "test",
+      "label": "Compare CPU frame hash while window appears frozen",
+      "status": "not executed"
+    },
+    {
+      "id": "H039",
+      "type": "hypothesis",
+      "label": "Video mode changes timing",
+      "status": "unverified"
+    },
+    {
+      "id": "X039",
+      "type": "test",
+      "label": "Compare windowed and borderless headless hashes",
+      "status": "not executed"
+    },
+    {
+      "id": "H040",
+      "type": "hypothesis",
+      "label": "Heisei palette issue shares root cause",
+      "status": "unverified"
+    },
+    {
+      "id": "X040",
+      "type": "test",
+      "label": "Compare PPU palette pathways across Koshien and Heisei",
+      "status": "not executed"
+    },
+    {
+      "id": "T05",
+      "type": "track",
+      "label": "Audio, timing & scheduling",
+      "evidence": "Workstream defined; branch hypotheses unverified."
+    },
+    {
+      "id": "H041",
+      "type": "hypothesis",
+      "label": "Frame pacing starves input",
+      "status": "unverified"
+    },
+    {
+      "id": "X041",
+      "type": "test",
+      "label": "Measure event-loop/input polling latency",
+      "status": "not executed"
+    },
+    {
+      "id": "H042",
+      "type": "hypothesis",
+      "label": "VSync stalls game loop",
+      "status": "unverified"
+    },
+    {
+      "id": "X042",
+      "type": "test",
+      "label": "Compare VSync on/off frametime and audio",
+      "status": "not executed"
+    },
+    {
+      "id": "H043",
+      "type": "hypothesis",
+      "label": "Borderless mode causes CPU scheduling stall",
+      "status": "unverified"
+    },
+    {
+      "id": "X043",
+      "type": "test",
+      "label": "Profile CPU/GPU time in display modes",
+      "status": "not executed"
+    },
+    {
+      "id": "H044",
+      "type": "hypothesis",
+      "label": "Audio underrun follows slow frames",
+      "status": "unverified"
+    },
+    {
+      "id": "X044",
+      "type": "test",
+      "label": "Correlate audio queue and frametime",
+      "status": "not executed"
+    },
+    {
+      "id": "H045",
+      "type": "hypothesis",
+      "label": "APU IRQ timing differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X045",
+      "type": "test",
+      "label": "Compare $4015 and IRQ state",
+      "status": "not executed"
+    },
+    {
+      "id": "H046",
+      "type": "hypothesis",
+      "label": "DMC DMA affects control flow",
+      "status": "unverified"
+    },
+    {
+      "id": "X046",
+      "type": "test",
+      "label": "Trace DMC DMA stalls",
+      "status": "not executed"
+    },
+    {
+      "id": "H047",
+      "type": "hypothesis",
+      "label": "NTSC region timing wrong",
+      "status": "unverified"
+    },
+    {
+      "id": "X047",
+      "type": "test",
+      "label": "Compare cycles per frame and region selection",
+      "status": "not executed"
+    },
+    {
+      "id": "H048",
+      "type": "hypothesis",
+      "label": "Wait-loop optimization misfires",
+      "status": "unverified"
+    },
+    {
+      "id": "X048",
+      "type": "test",
+      "label": "Compare wait optimization enabled/disabled",
+      "status": "not executed"
+    },
+    {
+      "id": "H049",
+      "type": "hypothesis",
+      "label": "Fast-forward or throttle persists",
+      "status": "unverified"
+    },
+    {
+      "id": "X049",
+      "type": "test",
+      "label": "Inspect saved speed settings and environment",
+      "status": "not executed"
+    },
+    {
+      "id": "H050",
+      "type": "hypothesis",
+      "label": "Fullscreen swap interval causes slowdown",
+      "status": "unverified"
+    },
+    {
+      "id": "X050",
+      "type": "test",
+      "label": "Compare SDL swap interval and renderer backend",
+      "status": "not executed"
+    },
+    {
+      "id": "T06",
+      "type": "track",
+      "label": "ROM identity & protection",
+      "evidence": "Reference emulator and native both show introductory message; native later showed warp message, emulator reportedly did not."
+    },
+    {
+      "id": "H051",
+      "type": "hypothesis",
+      "label": "Native and emulator ROM revisions differ",
+      "status": "unverified"
+    },
+    {
+      "id": "X051",
+      "type": "test",
+      "label": "Hash both exact input files",
+      "status": "not executed"
+    },
+    {
+      "id": "H052",
+      "type": "hypothesis",
+      "label": "Header correction differs",
+      "status": "unverified"
+    },
+    {
+      "id": "X052",
+      "type": "test",
+      "label": "Compare NESRecomp known-dump metadata",
+      "status": "not executed"
+    },
+    {
+      "id": "H053",
+      "type": "hypothesis",
+      "label": "ROM payload has trainer/extra bytes",
+      "status": "unverified"
+    },
+    {
+      "id": "X053",
+      "type": "test",
+      "label": "Inspect iNES offsets and exact size",
+      "status": "not executed"
+    },
+    {
+      "id": "H054",
+      "type": "hypothesis",
+      "label": "Accident message is intentional gameplay",
+      "status": "unverified"
+    },
+    {
+      "id": "X054",
+      "type": "test",
+      "label": "Locate text reference and triggering branch",
+      "status": "not executed"
+    },
+    {
+      "id": "H055",
+      "type": "hypothesis",
+      "label": "Accident message is anti-tamper",
+      "status": "unverified"
+    },
+    {
+      "id": "X055",
+      "type": "test",
+      "label": "Locate conditional leading to message and checked memory",
+      "status": "not executed"
+    },
+    {
+      "id": "H056",
+      "type": "hypothesis",
+      "label": "Save/NVRAM alters startup",
+      "status": "unverified"
+    },
+    {
+      "id": "X056",
+      "type": "test",
+      "label": "Compare fresh isolated save state with existing save",
+      "status": "not executed"
+    },
+    {
+      "id": "H057",
+      "type": "hypothesis",
+      "label": "Checksum check reads incorrect bank",
+      "status": "unverified"
+    },
+    {
+      "id": "X057",
+      "type": "test",
+      "label": "Trace ROM reads around check",
+      "status": "not executed"
+    },
+    {
+      "id": "H058",
+      "type": "hypothesis",
+      "label": "Region/protection timing sensitive",
+      "status": "unverified"
+    },
+    {
+      "id": "X058",
+      "type": "test",
+      "label": "Compare PAL/NTSC metadata and timing",
+      "status": "not executed"
+    },
+    {
+      "id": "H059",
+      "type": "hypothesis",
+      "label": "Translation string lookup mistaken",
+      "status": "unverified"
+    },
+    {
+      "id": "X059",
+      "type": "test",
+      "label": "Locate exact Japanese text bytes/tile indices",
+      "status": "not executed"
+    },
+    {
+      "id": "H060",
+      "type": "hypothesis",
+      "label": "Game uses random event state",
+      "status": "unverified"
+    },
+    {
+      "id": "X060",
+      "type": "test",
+      "label": "Replay deterministic power-on and RNG state",
+      "status": "not executed"
+    },
+    {
+      "id": "T07",
+      "type": "track",
+      "label": "Build provenance & artifacts",
+      "evidence": "Native executable SHA256 4e3f22e5d4435c73132a566a0ec778e4aa017121ef446c1e8588c8b54dc4b216."
+    },
+    {
+      "id": "H061",
+      "type": "hypothesis",
+      "label": "Native EXE built from stale source",
+      "status": "unverified"
+    },
+    {
+      "id": "X061",
+      "type": "test",
+      "label": "Record Git tree, source hashes and build logs",
+      "status": "not executed"
+    },
+    {
+      "id": "H062",
+      "type": "hypothesis",
+      "label": "Native EXE uses different NESRecomp revision",
+      "status": "unverified"
+    },
+    {
+      "id": "X062",
+      "type": "test",
+      "label": "Compare build manifest and engine commit",
+      "status": "not executed"
+    },
+    {
+      "id": "H063",
+      "type": "hypothesis",
+      "label": "CMake cache points at wrong repo",
+      "status": "unverified"
+    },
+    {
+      "id": "X063",
+      "type": "test",
+      "label": "Inspect cache source paths",
+      "status": "not executed"
+    },
+    {
+      "id": "H064",
+      "type": "hypothesis",
+      "label": "Generated C differs between runs",
+      "status": "unverified"
+    },
+    {
+      "id": "X064",
+      "type": "test",
+      "label": "Repeat generation and compare hashes",
+      "status": "not executed"
+    },
+    {
+      "id": "H065",
+      "type": "hypothesis",
+      "label": "Compiler flags change behavior",
+      "status": "unverified"
+    },
+    {
+      "id": "X065",
+      "type": "test",
+      "label": "Compare Release/Debug flags",
+      "status": "not executed"
+    },
+    {
+      "id": "H066",
+      "type": "hypothesis",
+      "label": "Recomp-ui version changes input",
+      "status": "unverified"
+    },
+    {
+      "id": "X066",
+      "type": "test",
+      "label": "Compare pinned submodule and overlay config",
+      "status": "not executed"
+    },
+    {
+      "id": "H067",
+      "type": "hypothesis",
+      "label": "Build seed coverage insufficient",
+      "status": "unverified"
+    },
+    {
+      "id": "X067",
+      "type": "test",
+      "label": "Inspect cycle seed and missed dispatch",
+      "status": "not executed"
+    },
+    {
+      "id": "H068",
+      "type": "hypothesis",
+      "label": "Game-specific configuration missing",
+      "status": "unverified"
+    },
+    {
+      "id": "X068",
+      "type": "test",
+      "label": "Verify game.toml and generated config",
+      "status": "not executed"
+    },
+    {
+      "id": "H069",
+      "type": "hypothesis",
+      "label": "Local patches not recorded",
+      "status": "unverified"
+    },
+    {
+      "id": "X069",
+      "type": "test",
+      "label": "Compare working tree to pinned commit",
+      "status": "not executed"
+    },
+    {
+      "id": "H070",
+      "type": "hypothesis",
+      "label": "Binary hash mismatch to baseline",
+      "status": "unverified"
+    },
+    {
+      "id": "X070",
+      "type": "test",
+      "label": "Compare native EXE SHA-256 against inventory",
+      "status": "not executed"
+    },
+    {
+      "id": "T08",
+      "type": "track",
+      "label": "Trace methodology & observability",
+      "evidence": "240 no-input frames native and generic frame hashes identical; native 95.7% recompiled cycles."
+    },
+    {
+      "id": "H071",
+      "type": "hypothesis",
+      "label": "240 frames too short",
+      "status": "unverified"
+    },
+    {
+      "id": "X071",
+      "type": "test",
+      "label": "Run progressively longer bounded frame windows",
+      "status": "not executed"
+    },
+    {
+      "id": "H072",
+      "type": "hypothesis",
+      "label": "No-input test misses transition",
+      "status": "unverified"
+    },
+    {
+      "id": "X072",
+      "type": "test",
+      "label": "Replay exact A/Start sequence",
+      "status": "not executed"
+    },
+    {
+      "id": "H073",
+      "type": "hypothesis",
+      "label": "Frame hashes omit relevant PPU state",
+      "status": "unverified"
+    },
+    {
+      "id": "X073",
+      "type": "test",
+      "label": "Inspect hash implementation coverage",
+      "status": "not executed"
+    },
+    {
+      "id": "H074",
+      "type": "hypothesis",
+      "label": "Trace output formats differ",
+      "status": "unverified"
+    },
+    {
+      "id": "X074",
+      "type": "test",
+      "label": "Normalize frame indices and fields",
+      "status": "not executed"
+    },
+    {
+      "id": "H075",
+      "type": "hypothesis",
+      "label": "First divergence occurs within frame",
+      "status": "unverified"
+    },
+    {
+      "id": "X075",
+      "type": "test",
+      "label": "Use --trace-frame around earliest mismatched frame",
+      "status": "not executed"
+    },
+    {
+      "id": "H076",
+      "type": "hypothesis",
+      "label": "Host logs report interpreted fallback",
+      "status": "unverified"
+    },
+    {
+      "id": "X076",
+      "type": "test",
+      "label": "Compare native cycle coverage near event",
+      "status": "not executed"
+    },
+    {
+      "id": "H077",
+      "type": "hypothesis",
+      "label": "Reference emulator lacks deterministic trace",
+      "status": "unverified"
+    },
+    {
+      "id": "X077",
+      "type": "test",
+      "label": "Use emulator debugger/logging export if supported",
+      "status": "not executed"
+    },
+    {
+      "id": "H078",
+      "type": "hypothesis",
+      "label": "Input replay timing differs between hosts",
+      "status": "unverified"
+    },
+    {
+      "id": "X078",
+      "type": "test",
+      "label": "Record exact frame and latch phase",
+      "status": "not executed"
+    },
+    {
+      "id": "H079",
+      "type": "hypothesis",
+      "label": "Tracing changes execution timing",
+      "status": "unverified"
+    },
+    {
+      "id": "X079",
+      "type": "test",
+      "label": "Compare traced and untraced runs",
+      "status": "not executed"
+    },
+    {
+      "id": "H080",
+      "type": "hypothesis",
+      "label": "Output files mixed across runs",
+      "status": "unverified"
+    },
+    {
+      "id": "X080",
+      "type": "test",
+      "label": "Use unique per-run dirs and manifests",
+      "status": "not executed"
+    },
+    {
+      "id": "T09",
+      "type": "track",
+      "label": "Installer, settings & environment",
+      "evidence": "Native recompilation backend restored; original custom installer retained."
+    },
+    {
+      "id": "H081",
+      "type": "hypothesis",
+      "label": "Installed game uses wrong ROM",
+      "status": "unverified"
+    },
+    {
+      "id": "X081",
+      "type": "test",
+      "label": "Check installation.json and ROM hash",
+      "status": "not executed"
+    },
+    {
+      "id": "H082",
+      "type": "hypothesis",
+      "label": "Launcher starts generic runtime accidentally",
+      "status": "unverified"
+    },
+    {
+      "id": "X082",
+      "type": "test",
+      "label": "Inspect process image path and command line",
+      "status": "not executed"
+    },
+    {
+      "id": "H083",
+      "type": "hypothesis",
+      "label": "Launcher passes truncated ROM path",
+      "status": "unverified"
+    },
+    {
+      "id": "X083",
+      "type": "test",
+      "label": "Log fully quoted argument and SHA-256",
+      "status": "not executed"
+    },
+    {
+      "id": "H084",
+      "type": "hypothesis",
+      "label": "Settings from another game leak",
+      "status": "unverified"
+    },
+    {
+      "id": "X084",
+      "type": "test",
+      "label": "Compare per-game config paths",
+      "status": "not executed"
+    },
+    {
+      "id": "H085",
+      "type": "hypothesis",
+      "label": "Window focus prevents controls",
+      "status": "unverified"
+    },
+    {
+      "id": "X085",
+      "type": "test",
+      "label": "Log foreground window at input",
+      "status": "not executed"
+    },
+    {
+      "id": "H086",
+      "type": "hypothesis",
+      "label": "Shortcut targets stale executable",
+      "status": "unverified"
+    },
+    {
+      "id": "X086",
+      "type": "test",
+      "label": "Inspect .lnk target and working directory",
+      "status": "not executed"
+    },
+    {
+      "id": "H087",
+      "type": "hypothesis",
+      "label": "Destination path duplicate nested folder",
+      "status": "unverified"
+    },
+    {
+      "id": "X087",
+      "type": "test",
+      "label": "Compare displayed path and installed path",
+      "status": "not executed"
+    },
+    {
+      "id": "H088",
+      "type": "hypothesis",
+      "label": "Config fullscreen mapping incorrect",
+      "status": "unverified"
+    },
+    {
+      "id": "X088",
+      "type": "test",
+      "label": "Compare 0/1/2 settings and SDL flags",
+      "status": "not executed"
+    },
+    {
+      "id": "H089",
+      "type": "hypothesis",
+      "label": "Runtime DLL differs between installations",
+      "status": "unverified"
+    },
+    {
+      "id": "X089",
+      "type": "test",
+      "label": "Hash SDL2 and VC runtime files",
+      "status": "not executed"
+    },
+    {
+      "id": "H090",
+      "type": "hypothesis",
+      "label": "Installer progress masks finalization failure",
+      "status": "unverified"
+    },
+    {
+      "id": "X090",
+      "type": "test",
+      "label": "Trace stage completion and error state",
+      "status": "not executed"
+    },
+    {
+      "id": "T10",
+      "type": "track",
+      "label": "Cross-game regression & release gates",
+      "evidence": "Workstream defined; branch hypotheses unverified."
+    },
+    {
+      "id": "H091",
+      "type": "hypothesis",
+      "label": "Mapper 82 fix breaks Stadium 3",
+      "status": "unverified"
+    },
+    {
+      "id": "X091",
+      "type": "test",
+      "label": "Run Stadium 3 native baseline after patch",
+      "status": "not executed"
+    },
+    {
+      "id": "H092",
+      "type": "hypothesis",
+      "label": "Mapper 82 fix breaks Heisei",
+      "status": "unverified"
+    },
+    {
+      "id": "X092",
+      "type": "test",
+      "label": "Run Heisei palette and startup tests",
+      "status": "not executed"
+    },
+    {
+      "id": "H093",
+      "type": "hypothesis",
+      "label": "Mapper 80 games affected indirectly",
+      "status": "unverified"
+    },
+    {
+      "id": "X093",
+      "type": "test",
+      "label": "Run Stadium and Stadium 88 smoke tests",
+      "status": "not executed"
+    },
+    {
+      "id": "H094",
+      "type": "hypothesis",
+      "label": "Input fix breaks other games",
+      "status": "unverified"
+    },
+    {
+      "id": "X094",
+      "type": "test",
+      "label": "Run five-game input replay matrix",
+      "status": "not executed"
+    },
+    {
+      "id": "H095",
+      "type": "hypothesis",
+      "label": "PPU fix changes frame hashes",
+      "status": "unverified"
+    },
+    {
+      "id": "X095",
+      "type": "test",
+      "label": "Compare all five no-input baseline hashes",
+      "status": "not executed"
+    },
+    {
+      "id": "H096",
+      "type": "hypothesis",
+      "label": "Audio fix changes game timing",
+      "status": "unverified"
+    },
+    {
+      "id": "X096",
+      "type": "test",
+      "label": "Compare cycle hashes and audio buffers",
+      "status": "not executed"
+    },
+    {
+      "id": "H097",
+      "type": "hypothesis",
+      "label": "Save compatibility regresses",
+      "status": "unverified"
+    },
+    {
+      "id": "X097",
+      "type": "test",
+      "label": "Test existing save copies in isolated dirs",
+      "status": "not executed"
+    },
+    {
+      "id": "H098",
+      "type": "hypothesis",
+      "label": "Clean Windows build fails",
+      "status": "unverified"
+    },
+    {
+      "id": "X098",
+      "type": "test",
+      "label": "Build from pinned clean checkout with toolchain",
+      "status": "not executed"
+    },
+    {
+      "id": "H099",
+      "type": "hypothesis",
+      "label": "ROM-derived artifact enters release",
+      "status": "unverified"
+    },
+    {
+      "id": "X099",
+      "type": "test",
+      "label": "Audit staged ZIP and generated source provenance",
+      "status": "not executed"
+    },
+    {
+      "id": "H100",
+      "type": "hypothesis",
+      "label": "False gameplay pass recorded",
+      "status": "unverified"
+    },
+    {
+      "id": "X100",
+      "type": "test",
+      "label": "Require title-to-menu progression and controls",
+      "status": "not executed"
+    },
+    {
+      "id": "E001",
+      "type": "evidence",
+      "label": "240-frame matching state hashes"
+    },
+    {
+      "id": "E002",
+      "type": "evidence",
+      "label": "95.7 percent native recompiled cycles"
+    },
+    {
+      "id": "E003",
+      "type": "evidence",
+      "label": "Unexpected warp message native only in reported interactive test"
+    },
+    {
+      "id": "E004",
+      "type": "evidence",
+      "label": "Mapper 82 Taito X1-017"
+    },
+    {
+      "id": "E005",
+      "type": "evidence",
+      "label": "Verified Koshien ROM SHA256"
+    },
+    {
+      "id": "GATE",
+      "type": "gate",
+      "label": "Native recompilation release gate"
+    }
+  ],
+  "edges": [
+    {
+      "from": "T01",
+      "to": "H001",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H001",
+      "to": "X001",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T01",
+      "to": "H002",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H002",
+      "to": "X002",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T01",
+      "to": "H003",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H003",
+      "to": "X003",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T01",
+      "to": "H004",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H004",
+      "to": "X004",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T01",
+      "to": "H005",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H005",
+      "to": "X005",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T01",
+      "to": "H006",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H006",
+      "to": "X006",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T01",
+      "to": "H007",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H007",
+      "to": "X007",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T01",
+      "to": "H008",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H008",
+      "to": "X008",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T01",
+      "to": "H009",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H009",
+      "to": "X009",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T01",
+      "to": "H010",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H010",
+      "to": "X010",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T02",
+      "to": "H011",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H011",
+      "to": "X011",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T02",
+      "to": "H012",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H012",
+      "to": "X012",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T02",
+      "to": "H013",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H013",
+      "to": "X013",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T02",
+      "to": "H014",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H014",
+      "to": "X014",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T02",
+      "to": "H015",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H015",
+      "to": "X015",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T02",
+      "to": "H016",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H016",
+      "to": "X016",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T02",
+      "to": "H017",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H017",
+      "to": "X017",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T02",
+      "to": "H018",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H018",
+      "to": "X018",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T02",
+      "to": "H019",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H019",
+      "to": "X019",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T02",
+      "to": "H020",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H020",
+      "to": "X020",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T03",
+      "to": "H021",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H021",
+      "to": "X021",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T03",
+      "to": "H022",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H022",
+      "to": "X022",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T03",
+      "to": "H023",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H023",
+      "to": "X023",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T03",
+      "to": "H024",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H024",
+      "to": "X024",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T03",
+      "to": "H025",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H025",
+      "to": "X025",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T03",
+      "to": "H026",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H026",
+      "to": "X026",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T03",
+      "to": "H027",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H027",
+      "to": "X027",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T03",
+      "to": "H028",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H028",
+      "to": "X028",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T03",
+      "to": "H029",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H029",
+      "to": "X029",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T03",
+      "to": "H030",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H030",
+      "to": "X030",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T04",
+      "to": "H031",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H031",
+      "to": "X031",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T04",
+      "to": "H032",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H032",
+      "to": "X032",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T04",
+      "to": "H033",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H033",
+      "to": "X033",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T04",
+      "to": "H034",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H034",
+      "to": "X034",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T04",
+      "to": "H035",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H035",
+      "to": "X035",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T04",
+      "to": "H036",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H036",
+      "to": "X036",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T04",
+      "to": "H037",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H037",
+      "to": "X037",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T04",
+      "to": "H038",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H038",
+      "to": "X038",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T04",
+      "to": "H039",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H039",
+      "to": "X039",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T04",
+      "to": "H040",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H040",
+      "to": "X040",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T05",
+      "to": "H041",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H041",
+      "to": "X041",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T05",
+      "to": "H042",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H042",
+      "to": "X042",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T05",
+      "to": "H043",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H043",
+      "to": "X043",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T05",
+      "to": "H044",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H044",
+      "to": "X044",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T05",
+      "to": "H045",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H045",
+      "to": "X045",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T05",
+      "to": "H046",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H046",
+      "to": "X046",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T05",
+      "to": "H047",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H047",
+      "to": "X047",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T05",
+      "to": "H048",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H048",
+      "to": "X048",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T05",
+      "to": "H049",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H049",
+      "to": "X049",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T05",
+      "to": "H050",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H050",
+      "to": "X050",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T06",
+      "to": "H051",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H051",
+      "to": "X051",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T06",
+      "to": "H052",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H052",
+      "to": "X052",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T06",
+      "to": "H053",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H053",
+      "to": "X053",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T06",
+      "to": "H054",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H054",
+      "to": "X054",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T06",
+      "to": "H055",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H055",
+      "to": "X055",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T06",
+      "to": "H056",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H056",
+      "to": "X056",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T06",
+      "to": "H057",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H057",
+      "to": "X057",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T06",
+      "to": "H058",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H058",
+      "to": "X058",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T06",
+      "to": "H059",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H059",
+      "to": "X059",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T06",
+      "to": "H060",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H060",
+      "to": "X060",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T07",
+      "to": "H061",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H061",
+      "to": "X061",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T07",
+      "to": "H062",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H062",
+      "to": "X062",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T07",
+      "to": "H063",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H063",
+      "to": "X063",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T07",
+      "to": "H064",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H064",
+      "to": "X064",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T07",
+      "to": "H065",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H065",
+      "to": "X065",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T07",
+      "to": "H066",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H066",
+      "to": "X066",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T07",
+      "to": "H067",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H067",
+      "to": "X067",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T07",
+      "to": "H068",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H068",
+      "to": "X068",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T07",
+      "to": "H069",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H069",
+      "to": "X069",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T07",
+      "to": "H070",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H070",
+      "to": "X070",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T08",
+      "to": "H071",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H071",
+      "to": "X071",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T08",
+      "to": "H072",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H072",
+      "to": "X072",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T08",
+      "to": "H073",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H073",
+      "to": "X073",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T08",
+      "to": "H074",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H074",
+      "to": "X074",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T08",
+      "to": "H075",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H075",
+      "to": "X075",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T08",
+      "to": "H076",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H076",
+      "to": "X076",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T08",
+      "to": "H077",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H077",
+      "to": "X077",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T08",
+      "to": "H078",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H078",
+      "to": "X078",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T08",
+      "to": "H079",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H079",
+      "to": "X079",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T08",
+      "to": "H080",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H080",
+      "to": "X080",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T09",
+      "to": "H081",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H081",
+      "to": "X081",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T09",
+      "to": "H082",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H082",
+      "to": "X082",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T09",
+      "to": "H083",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H083",
+      "to": "X083",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T09",
+      "to": "H084",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H084",
+      "to": "X084",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T09",
+      "to": "H085",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H085",
+      "to": "X085",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T09",
+      "to": "H086",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H086",
+      "to": "X086",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T09",
+      "to": "H087",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H087",
+      "to": "X087",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T09",
+      "to": "H088",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H088",
+      "to": "X088",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T09",
+      "to": "H089",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H089",
+      "to": "X089",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T09",
+      "to": "H090",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H090",
+      "to": "X090",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T10",
+      "to": "H091",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H091",
+      "to": "X091",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T10",
+      "to": "H092",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H092",
+      "to": "X092",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T10",
+      "to": "H093",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H093",
+      "to": "X093",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T10",
+      "to": "H094",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H094",
+      "to": "X094",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T10",
+      "to": "H095",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H095",
+      "to": "X095",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T10",
+      "to": "H096",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H096",
+      "to": "X096",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T10",
+      "to": "H097",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H097",
+      "to": "X097",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T10",
+      "to": "H098",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H098",
+      "to": "X098",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T10",
+      "to": "H099",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H099",
+      "to": "X099",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T10",
+      "to": "H100",
+      "relation": "investigates",
+      "evidence": "proposed"
+    },
+    {
+      "from": "H100",
+      "to": "X100",
+      "relation": "falsified_or_supported_by",
+      "evidence": "proposed"
+    },
+    {
+      "from": "E001",
+      "to": "T08",
+      "relation": "informs",
+      "evidence": "observed"
+    },
+    {
+      "from": "E002",
+      "to": "T02",
+      "relation": "informs",
+      "evidence": "observed"
+    },
+    {
+      "from": "E003",
+      "to": "T06",
+      "relation": "informs",
+      "evidence": "observed"
+    },
+    {
+      "from": "E004",
+      "to": "T03",
+      "relation": "informs",
+      "evidence": "observed"
+    },
+    {
+      "from": "E005",
+      "to": "T06",
+      "relation": "informs",
+      "evidence": "observed"
+    },
+    {
+      "from": "T01",
+      "to": "GATE",
+      "relation": "feeds_release_gate",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T02",
+      "to": "GATE",
+      "relation": "feeds_release_gate",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T03",
+      "to": "GATE",
+      "relation": "feeds_release_gate",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T04",
+      "to": "GATE",
+      "relation": "feeds_release_gate",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T05",
+      "to": "GATE",
+      "relation": "feeds_release_gate",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T06",
+      "to": "GATE",
+      "relation": "feeds_release_gate",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T07",
+      "to": "GATE",
+      "relation": "feeds_release_gate",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T08",
+      "to": "GATE",
+      "relation": "feeds_release_gate",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T09",
+      "to": "GATE",
+      "relation": "feeds_release_gate",
+      "evidence": "proposed"
+    },
+    {
+      "from": "T10",
+      "to": "GATE",
+      "relation": "feeds_release_gate",
+      "evidence": "proposed"
+    }
+  ],
+  "parallel_batches": [
+    {
+      "batch": "A",
+      "parallel_tracks": [
+        "Input & replay",
+        "Trace methodology & observability",
+        "ROM identity & protection"
+      ],
+      "objective": "Reproduce unexpected message with deterministic matched inputs and isolate first divergent frame",
+      "stop": "If no reproduction, do not patch native code."
+    },
+    {
+      "batch": "B",
+      "parallel_tracks": [
+        "Native code generation",
+        "Mapper 82 & banking",
+        "PPU, palette & display"
+      ],
+      "objective": "Use first divergent frame to discriminate CPU translation, bank state and PPU effects",
+      "stop": "If frame hashes agree under matched input, investigate shared behavior/reference before codegen."
+    },
+    {
+      "batch": "C",
+      "parallel_tracks": [
+        "Audio, timing & scheduling",
+        "Build provenance & artifacts",
+        "Installer, settings & environment"
+      ],
+      "objective": "Rule out host/config/build and display side effects",
+      "stop": "No speculative production installer or fullscreen patches."
+    },
+    {
+      "batch": "D",
+      "parallel_tracks": [
+        "Cross-game regression & release gates"
+      ],
+      "objective": "Regression matrix and release gates after narrow fix",
+      "stop": "No Git commit, push, tag, public binary or visibility change."
+    }
+  ],
+  "safety": "Read-only design. No tools executed on local Windows repository; no Git mutation."
+}

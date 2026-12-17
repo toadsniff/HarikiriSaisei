@@ -1,0 +1,174 @@
+{
+  "evidence": {
+    "engine_commit": "79697334e06663d7dff1a5910e9d429877f4bb6e",
+    "recomp_ui_commit": "cd56e05b7fc41c590b3fc583800bcbc881ae7f74",
+    "source": "feasibility-20261213-085837.json"
+  },
+  "nodes": [
+    {
+      "id": "stadium",
+      "type": "game"
+    },
+    {
+      "id": "stadium88",
+      "type": "game"
+    },
+    {
+      "id": "heisei",
+      "type": "game"
+    },
+    {
+      "id": "stadium3",
+      "type": "game"
+    },
+    {
+      "id": "koushien",
+      "type": "game"
+    },
+    {
+      "id": "user_verified_ROM",
+      "type": "component"
+    },
+    {
+      "id": "SHA256_catalog",
+      "type": "component"
+    },
+    {
+      "id": "generic_cyc_window",
+      "type": "component"
+    },
+    {
+      "id": "cyc_native_none",
+      "type": "component"
+    },
+    {
+      "id": "6502_interpreter",
+      "type": "component"
+    },
+    {
+      "id": "mapper_coverage",
+      "type": "component"
+    },
+    {
+      "id": "recomp_ui",
+      "type": "component"
+    },
+    {
+      "id": "installer",
+      "type": "component"
+    },
+    {
+      "id": "compiler_free_release",
+      "type": "component"
+    },
+    {
+      "id": "redistribution_review",
+      "type": "component"
+    }
+  ],
+  "edges": [
+    {
+      "from": "stadium",
+      "to": "user_verified_ROM",
+      "status": "observed",
+      "basis": "Prior five-game ROM hash verification"
+    },
+    {
+      "from": "stadium",
+      "to": "mapper_coverage",
+      "status": "unverified",
+      "basis": "Actual mapper compatibility not established"
+    },
+    {
+      "from": "stadium88",
+      "to": "user_verified_ROM",
+      "status": "observed",
+      "basis": "Prior five-game ROM hash verification"
+    },
+    {
+      "from": "stadium88",
+      "to": "mapper_coverage",
+      "status": "unverified",
+      "basis": "Actual mapper compatibility not established"
+    },
+    {
+      "from": "heisei",
+      "to": "user_verified_ROM",
+      "status": "observed",
+      "basis": "Prior five-game ROM hash verification"
+    },
+    {
+      "from": "heisei",
+      "to": "mapper_coverage",
+      "status": "unverified",
+      "basis": "Actual mapper compatibility not established"
+    },
+    {
+      "from": "stadium3",
+      "to": "user_verified_ROM",
+      "status": "observed",
+      "basis": "Prior five-game ROM hash verification"
+    },
+    {
+      "from": "stadium3",
+      "to": "mapper_coverage",
+      "status": "unverified",
+      "basis": "Actual mapper compatibility not established"
+    },
+    {
+      "from": "koushien",
+      "to": "user_verified_ROM",
+      "status": "observed",
+      "basis": "Prior five-game ROM hash verification"
+    },
+    {
+      "from": "koushien",
+      "to": "mapper_coverage",
+      "status": "unverified",
+      "basis": "Actual mapper compatibility not established"
+    },
+    {
+      "from": "installer",
+      "to": "SHA256_catalog",
+      "status": "observed",
+      "basis": "Existing installer contract"
+    },
+    {
+      "from": "generic_cyc_window",
+      "to": "cyc_native_none",
+      "status": "observed",
+      "basis": "CMake source inspection report"
+    },
+    {
+      "from": "generic_cyc_window",
+      "to": "6502_interpreter",
+      "status": "inferred",
+      "basis": "Generic cycle runtime architecture; execution unverified"
+    },
+    {
+      "from": "generic_cyc_window",
+      "to": "recomp_ui",
+      "status": "unverified",
+      "basis": "Optional integration must be built and tested"
+    },
+    {
+      "from": "compiler_free_release",
+      "to": "generic_cyc_window",
+      "status": "proposed",
+      "basis": "Proposed compiler-free path"
+    },
+    {
+      "from": "compiler_free_release",
+      "to": "mapper_coverage",
+      "status": "proposed",
+      "basis": "Five-game compatibility gate"
+    },
+    {
+      "from": "compiler_free_release",
+      "to": "redistribution_review",
+      "status": "proposed",
+      "basis": "Public release gate"
+    }
+  ],
+  "status": "architecture graph; not a verified working runtime"
+}

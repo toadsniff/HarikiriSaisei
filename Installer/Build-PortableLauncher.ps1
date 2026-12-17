@@ -1,5 +1,5 @@
 ﻿# Harikiri Saisei v2: two-role launcher builder, Windows PowerShell 5.1.
-# Called by existing installer; produces Start-Harikiri.exe and Harikiri Settings.exe.
+# Called by existing installer; produces Koushien.exe and DisplaySettings.exe.
 param(
  [Parameter(Mandatory=$true)][string]$RomPath,
  [Parameter(Mandatory=$true)][string]$NativeExe,
@@ -16,7 +16,7 @@ $compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if(-not(Test-Path -LiteralPath $compiler)){throw "Missing .NET Framework C# compiler: $compiler"}
 $outDir=Split-Path -Parent $OutputExe
 New-Item -ItemType Directory -Force -Path $outDir|Out-Null
-$settingsExe=Join-Path $outDir 'Harikiri Settings.exe'
+$settingsExe=Join-Path $outDir 'DisplaySettings.exe'
 foreach($f in @($OutputExe,$settingsExe)) {if(Test-Path -LiteralPath $f){throw "Refusing to overwrite: $f"}}
 $source=Join-Path $outDir 'HarikiriLauncher.cs'
 $nativeName=$native.Name
@@ -33,10 +33,13 @@ using System.Runtime.InteropServices;
 class HarikiriLauncher {
  const string GameTitle="__TITLE__";
  const string NativeName="__NATIVE__";
+const string LauncherName="__LAUNCHER__"; // HARIKIRI_LAUNCHERNAME_REPAIR_V2
  static string Home {get{return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);}}
  static string Prefs {get{return Path.Combine(Home,"launcher-settings.ini");}}
  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern bool SetWindowText(IntPtr h,string text);
  [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+[DllImport("user32.dll")] static extern bool ShowWindowAsync(IntPtr h,int command);
+[DllImport("user32.dll")] static extern bool BringWindowToTop(IntPtr h);
  static string Read(string key,string fallback){
   if(!File.Exists(Prefs))return fallback;
   foreach(string line in File.ReadAllLines(Prefs)){
@@ -117,8 +120,8 @@ class HarikiriLauncher {
   try{
    if(!ShowSettings())return 0;
    // Settings delegates once to the normal launcher. It NEVER starts the native game directly.
-   string launcher=Path.Combine(Home,"Start-Harikiri.exe");
-   if(!File.Exists(launcher))throw new Exception("Start-Harikiri.exe not found.");
+   string launcher=Path.Combine(Home,LauncherName);
+   if(!File.Exists(launcher))throw new Exception(LauncherName+" not found.");
    ProcessStartInfo psi=new ProcessStartInfo(launcher){WorkingDirectory=Home,UseShellExecute=true};
    using(Process child=Process.Start(psi)){if(child==null)throw new Exception("Game launcher did not start.");}
    return 0;
@@ -133,7 +136,7 @@ class HarikiriLauncher {
   using(Mutex mutex=new Mutex(true,mutexName,out created)){
    if(!created){MessageBox.Show(GameTitle+" is already running.","Harikiri Saisei");return 0;}
    try{
-    string native=Path.Combine(Home,NativeName);
+    string native=Path.Combine(Home,"runtime",NativeName);
     if(!File.Exists(native))throw new Exception("Native game executable missing.");
     string tempDir=Path.Combine(Path.GetTempPath(),"HarikiriSaisei",Guid.NewGuid().ToString("N"));
     Directory.CreateDirectory(tempDir);temporary=Path.Combine(tempDir,"game.nes");
@@ -142,13 +145,14 @@ class HarikiriLauncher {
      using(FileStream output=File.Create(temporary)){input.CopyTo(output);}
     }
     ProcessStartInfo psi=new ProcessStartInfo(native);
-    psi.Arguments="\""+temporary+"\"";psi.WorkingDirectory=Home;psi.UseShellExecute=false;
-    psi.EnvironmentVariables["NESRECOMP_NO_LAUNCHER"]="1";
+    psi.Arguments="\""+temporary+"\"";psi.WorkingDirectory=Home;psi.UseShellExecute=false;psi.CreateNoWindow=true;
+    psi.EnvironmentVariables["NESRECOMP_NO_LAUNCHER"]="1"; // HARIKIRI_TITLE_ENV_V1
+     psi.EnvironmentVariables["HARIKIRI_GAME_TITLE"]=GameTitle;
     using(Process child=Process.Start(psi)){
      if(child==null)throw new Exception("Native game did not start.");
      for(int i=0;i<100 && !child.HasExited;i++){
       child.Refresh();IntPtr h=child.MainWindowHandle;
-      if(h!=IntPtr.Zero){SetWindowText(h,GameTitle);break;}
+      if(h!=IntPtr.Zero){SetWindowText(h,GameTitle);ShowWindowAsync(h,9);BringWindowToTop(h);SetForegroundWindow(h); /* HARIKIRI_FOCUS_ONCE_V1 */break;}
       Thread.Sleep(100);
      }
      child.WaitForExit();return child.ExitCode;
@@ -160,7 +164,7 @@ class HarikiriLauncher {
 #endif
 }
 '@
-$cs=$cs.Replace('__NATIVE__',$nativeName).Replace('__TITLE__',$GameTitle.Replace('\','\\').Replace('"','\"'))
+$cs=$cs.Replace('__NATIVE__',$nativeName).Replace('__LAUNCHER__',([IO.Path]::GetFileName($OutputExe))).Replace('__TITLE__',$GameTitle.Replace('\','\\').Replace('"','\"'))
 [IO.File]::WriteAllText($source,$cs,[Text.UTF8Encoding]::new($true))
 function Compile([string]$destination,[bool]$settings){
  $args='/nologo /target:winexe /platform:x64 /out:"'+$destination+'" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll '
@@ -183,4 +187,4 @@ try{
  foreach($f in @($OutputExe,$settingsExe)){if(Test-Path -LiteralPath $f){Remove-Item -LiteralPath $f -Force}}
  throw
 } finally {if(Test-Path -LiteralPath $source){Remove-Item -LiteralPath $source -Force}}
-Write-Host 'Created Start-Harikiri.exe and Harikiri Settings.exe (separate responsibilities).'
+Write-Host 'Created Koushien.exe and DisplaySettings.exe (separate responsibilities).'
