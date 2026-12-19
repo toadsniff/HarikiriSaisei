@@ -38,6 +38,7 @@ const string LauncherName="__LAUNCHER__"; // HARIKIRI_LAUNCHERNAME_REPAIR_V2
  static string Prefs {get{return Path.Combine(Home,"launcher-settings.ini");}}
  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern bool SetWindowText(IntPtr h,string text);
  [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+ [DllImport("user32.dll",SetLastError=true)] static extern bool AllowSetForegroundWindow(uint pid); // HARIKIRI_FOREGROUND_HANDOFF_V1
 [DllImport("user32.dll")] static extern bool ShowWindowAsync(IntPtr h,int command);
 [DllImport("user32.dll")] static extern bool BringWindowToTop(IntPtr h);
  static string Read(string key,string fallback){
@@ -49,7 +50,7 @@ const string LauncherName="__LAUNCHER__"; // HARIKIRI_LAUNCHERNAME_REPAIR_V2
   return fallback;
  }
  static void WriteConfig(string section,string key,string value){
-  string file=Path.Combine(Home,"config.ini");
+  string file=Path.Combine(Home,"runtime","config.ini"); // HARIKIRI_SETTINGS_RUNTIME_PATH_V1
   if(!File.Exists(file))File.WriteAllLines(file,new[]{"[Display]","Fullscreen = 0","WindowScale = 3","[Launcher]","SkipLauncher = 1"});
   string[] lines=File.ReadAllLines(file);bool inside=false,found=false;
   for(int i=0;i<lines.Length;i++){
@@ -68,7 +69,7 @@ const string LauncherName="__LAUNCHER__"; // HARIKIRI_LAUNCHERNAME_REPAIR_V2
  }
  static void Save(string mode,int scale){
   // Validate all keys before modifying the file. Preserve a backup on first edit.
-  string config=Path.Combine(Home,"config.ini");
+  string config=Path.Combine(Home,"runtime","config.ini");
   if(!File.Exists(config))File.WriteAllLines(config,new[]{"[Display]","Fullscreen = 0","WindowScale = 3","[Launcher]","SkipLauncher = 1"});
   string original=File.ReadAllText(config);
   if(!original.Contains("[Display]") || !original.Contains("[Launcher]"))throw new Exception("Unexpected native config layout.");
@@ -123,7 +124,12 @@ const string LauncherName="__LAUNCHER__"; // HARIKIRI_LAUNCHERNAME_REPAIR_V2
    string launcher=Path.Combine(Home,LauncherName);
    if(!File.Exists(launcher))throw new Exception(LauncherName+" not found.");
    ProcessStartInfo psi=new ProcessStartInfo(launcher){WorkingDirectory=Home,UseShellExecute=true};
-   using(Process child=Process.Start(psi)){if(child==null)throw new Exception("Game launcher did not start.");}
+   using(Process child=Process.Start(psi)){
+ if(child==null)throw new Exception("Game launcher did not start.");
+ // Grant permission only to the specific launcher process, before Settings exits.
+ bool granted=AllowSetForegroundWindow((uint)child.Id);
+ // No repeated activation and no global ASFW_ANY grant.
+}
    return 0;
   }catch(Exception ex){MessageBox.Show(ex.Message,"Harikiri Settings",MessageBoxButtons.OK,MessageBoxIcon.Error);return 1;}
  }
@@ -150,6 +156,8 @@ const string LauncherName="__LAUNCHER__"; // HARIKIRI_LAUNCHERNAME_REPAIR_V2
      psi.EnvironmentVariables["HARIKIRI_GAME_TITLE"]=GameTitle;
     using(Process child=Process.Start(psi)){
      if(child==null)throw new Exception("Native game did not start.");
+// Pass foreground eligibility to the native process before its SDL window appears.
+bool runtimeGranted=AllowSetForegroundWindow((uint)child.Id);
      for(int i=0;i<100 && !child.HasExited;i++){
       child.Refresh();IntPtr h=child.MainWindowHandle;
       if(h!=IntPtr.Zero){SetWindowText(h,GameTitle);ShowWindowAsync(h,9);BringWindowToTop(h);SetForegroundWindow(h); /* HARIKIRI_FOCUS_ONCE_V1 */break;}
