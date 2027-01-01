@@ -4,6 +4,8 @@
 
 This is a **local developer build**. It uses the widescreen compositor in this branch and your own original cartridge. The published RC2 offline installer does not contain this preview.
 
+**Setup revision 2:** fixes Windows PowerShell 5.1 ROM catalog enumeration and Python version detection. If the first setup listed all five games at once or stopped at a Python `File "<string>"` error, extract a fresh ZIP and rerun setup. The updated banner says `setup revision 2`, and `Identified:` must name exactly one game. The earlier failure occurred before the test build folder was created.
+
 1. Download the [widescreen preview branch ZIP](https://github.com/toadsniff/HarikiriSaisei/archive/refs/heads/feature/mapped-widescreen-preview.zip) and extract it completely. If Windows marks the ZIP as downloaded and blocks scripts, you can use the ZIP's Properties > Unblock before extracting, after reviewing the source. Setup uses a process-scoped RemoteSigned policy and does not change the system policy.
 2. Double-click **Install-Widescreen-Test.cmd** at the top of the extracted project folder. (The same setup is also available as `Installer\Widescreen\Install-WidescreenTest.cmd`.)
 3. Choose an original supported ROM. Start with the original **Kyuukyoku Harikiri Stadium**. If you already installed that title using RC2, you can select the existing `runtime\cartridge\game.nes` from that installation. Setup reads and verifies it, then copies it to the new isolated test folder.
@@ -52,6 +54,6 @@ The 426x240 canvas preserves the 256x240 center. Both 85-column margins sample t
 ## Verification
 
 - The existing compositor test (`test.c`) uses two distinct synthetic map pages. Compile with the NESRecomp `runner/cyc` and `runner/include` include paths and run once with `HARIKIRI_MAPPED_WIDE` unset and once with it set to 1.
-- `Test-SetupComponents.ps1` checks the setup functions using arbitrary fixture bytes, a mock engine tree, generated CMake and both launcher files. It does not access original ROMs or require a native build.
+- `Test-SetupComponents.ps1` checks the setup functions using arbitrary fixture bytes, simulated Windows PowerShell 5.1 JSON array behavior, native tool probes with legacy native-argument passing, a mock engine tree, generated CMake and both launcher files. It does not access original ROMs or require a native build.
 - The generated preview project compiled with the existing Linux NESRecomp/SDL/recomp-ui development toolchain. Its synthetic cartridge probe returned 256x240 in stock mode and 426x240 in widescreen mode with a pixel-identical center.
 - Windows installer execution, real-game visuals and gameplay acceptance remain pending. This preview is distributed as source code. It builds privately from the selected user's cartridge.

@@ -12,13 +12,28 @@ param(
 $ErrorActionPreference = 'Stop'
 $ExpectedEngine = '2d20903d2ad4fbf61b3cc86a51524a4782f485ee'
 
+function Read-JsonEntries([string]$Json) {
+    # Windows PowerShell 5.1 returns a JSON array as a single pipeline object.
+    # Assign it first and enumerate explicitly, avoiding @(... | ConvertFrom-Json).
+    $decoded = ConvertFrom-Json -InputObject $Json
+    foreach ($entry in $decoded) {
+        if ($null -ne $entry) { Write-Output $entry }
+    }
+}
+
 function Get-MatchingGame([string]$Path, [string]$CatalogPath) {
     if (!(Test-Path -LiteralPath $Path -PathType Leaf)) { throw "ROM file not found: $Path" }
     $hash = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
-    $catalog = @(Get-Content -LiteralPath $CatalogPath -Raw | ConvertFrom-Json)
-    $gameMatches = @($catalog | Where-Object { $_.sha256 -eq $hash })
-    if ($gameMatches.Count -ne 1) { throw "ROM does not match a supported original revision. SHA-256: $hash" }
-    if ($gameMatches[0].id -notmatch '^[a-z0-9]+$') { throw 'Invalid game catalog ID.' }
+    $catalog = @(Read-JsonEntries (Get-Content -LiteralPath $CatalogPath -Raw))
+    $gameMatches = @(foreach ($entry in $catalog) {
+        if ($entry.id -isnot [string] -or $entry.id -notmatch '^[a-z0-9]+$' -or
+            $entry.title -isnot [string] -or $entry.sha256 -isnot [string] -or
+            $entry.sha256 -notmatch '^[a-fA-F0-9]{64}$') {
+            throw 'Invalid Harikiri catalog entry. Re-extract the complete preview ZIP.'
+        }
+        if ($entry.sha256 -eq $hash) { $entry }
+    })
+    if ($gameMatches.Count -ne 1) { throw "ROM does not match exactly one supported original revision. SHA-256: $hash" }
     return $gameMatches[0]
 }
 
@@ -75,11 +90,32 @@ function Get-ApplicationPaths([string]$Name) {
     return @(Get-Command $Name -CommandType Application -All -ErrorAction SilentlyContinue | ForEach-Object { $_.Source })
 }
 
+function Invoke-ToolProbe([string]$Exe, [string[]]$Arguments) {
+    # Probe errors may be raised as NativeCommandError in Windows PowerShell.
+    # Preserve stdout for parsing and let the caller try another candidate.
+    $previous = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $global:LASTEXITCODE = -1
+        $lines = @(& $Exe @Arguments 2>&1)
+        $code = $LASTEXITCODE
+        $stdout = @($lines | Where-Object { $_ -isnot [System.Management.Automation.ErrorRecord] } | ForEach-Object { [string]$_ })
+        $stderr = @($lines | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] } | ForEach-Object { [string]$_ })
+        return [pscustomobject]@{ ExitCode=$code; Output=($stdout -join "`n"); Error=($stderr -join "`n") }
+    } catch {
+        return [pscustomobject]@{ ExitCode=-1; Output=''; Error=$_.Exception.Message }
+    } finally {
+        $ErrorActionPreference = $previous
+    }
+}
+
 function Get-VisualStudio {
     $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
     if (!(Test-Path -LiteralPath $vswhere -PathType Leaf)) { throw 'Visual Studio Installer (vswhere.exe) not found. Install the Desktop development with C++ workload and Windows SDK.' }
-    $inst = @((& $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -format json -utf8 | Out-String | ConvertFrom-Json))
-    if ($inst.Count -eq 0 -or !$inst[0].installationPath) { throw 'Visual Studio C++ tools not found. Select Desktop development with C++ and a Windows SDK in Visual Studio Installer.' }
+    $probe = Invoke-ToolProbe $vswhere @('-latest','-products','*','-requires','Microsoft.VisualStudio.Component.VC.Tools.x86.x64','-format','json','-utf8')
+    if ($probe.ExitCode -ne 0) { throw "Visual Studio discovery failed (exit $($probe.ExitCode)). $($probe.Error)" }
+    $inst = @(Read-JsonEntries $probe.Output)
+    if ($inst.Count -ne 1 -or $inst[0].installationPath -isnot [string] -or !$inst[0].installationPath) { throw 'Visual Studio C++ tools not found. Select Desktop development with C++ and a Windows SDK in Visual Studio Installer.' }
     $major = ([version]$inst[0].installationVersion).Major
     $generator = switch ($major) {
         17 { 'Visual Studio 17 2022' }
@@ -99,12 +135,13 @@ function Find-CMake([string]$Explicit, [string]$VisualStudioRoot, [string]$Gener
     }
     foreach ($path in $paths) {
         if (!$path -or !(Test-Path -LiteralPath $path -PathType Leaf)) { continue }
-        $versionText = (& $path --version 2>$null | Select-Object -First 1)
-        if ($LASTEXITCODE -eq 0 -and $versionText -match '^cmake version (\d+\.\d+\.\d+)') {
+        $probe = Invoke-ToolProbe $path @('--version')
+        $versionText = ($probe.Output -split "`n" | Select-Object -First 1)
+        if ($probe.ExitCode -eq 0 -and $versionText -match '^cmake version (\d+\.\d+\.\d+)') {
             $version = $Matches[1]
             if ([version]$version -ge [version]'3.20.0') {
-                $helpText = (& $path --help 2>$null | Out-String)
-                if ($LASTEXITCODE -eq 0 -and $helpText.Contains($Generator)) {
+                $help = Invoke-ToolProbe $path @('--help')
+                if ($help.ExitCode -eq 0 -and $help.Output.Contains($Generator)) {
                     return [pscustomobject]@{ Path = (Resolve-Path -LiteralPath $path).ProviderPath; Version = $version }
                 }
             }
@@ -123,25 +160,36 @@ function Find-Python([string]$Explicit) {
             foreach ($key in @(Get-ChildItem $root | Sort-Object PSChildName -Descending)) {
                 $install = $key.OpenSubKey('InstallPath')
                 if ($install) {
-                    try { $paths += $install.GetValue('ExecutablePath') } finally { $install.Dispose() }
+                    try {
+                        $registered = $install.GetValue('ExecutablePath')
+                        if ($registered) { $paths += $registered }
+                        $registeredFolder = $install.GetValue('')
+                        if ($registeredFolder) { $paths += Join-Path $registeredFolder 'python.exe' }
+                    } finally { $install.Dispose() }
                 }
             }
         }
         $paths += @(Get-ApplicationPaths 'python.exe' | Where-Object { $_ -notmatch 'WindowsApps' })
         $launcher = @(Get-ApplicationPaths 'py.exe' | Select-Object -First 1)
         if ($launcher.Count -gt 0) {
-            $resolved = & $launcher[0] -3 -c 'import sys; print(sys.executable)' 2>$null
-            if ($LASTEXITCODE -eq 0) { $paths += $resolved }
+            $probe = Invoke-ToolProbe $launcher[0] @('-3','-c','import sys; print(sys.executable)')
+            if ($probe.ExitCode -eq 0 -and $probe.Output.Trim()) { $paths += $probe.Output.Trim() }
         }
     }
-    foreach ($path in $paths) {
+    $attempts = @()
+    foreach ($path in ($paths | Select-Object -Unique)) {
         if (!$path -or !(Test-Path -LiteralPath $path -PathType Leaf)) { continue }
-        $versionText = & $path -c 'import sys; print(".".join(map(str, sys.version_info[:3])))' 2>$null
-        if ($LASTEXITCODE -eq 0 -and $versionText -match '^\d+\.\d+\.\d+$' -and [version]$versionText -ge [version]'3.11.0') {
-            return [pscustomobject]@{ Path = (Resolve-Path -LiteralPath $path).ProviderPath; Version = [string]$versionText }
+        # Avoid Python -c code with embedded quotes (legacy PowerShell mangles them).
+        $probe = Invoke-ToolProbe $path @('--version')
+        $versionText = ($probe.Output + "`n" + $probe.Error)
+        if ($probe.ExitCode -eq 0 -and $versionText -match '(?m)^Python (\d+\.\d+\.\d+)' -and [version]$Matches[1] -ge [version]'3.11.0') {
+            $pythonVersion = $Matches[1]
+            return [pscustomobject]@{ Path = (Resolve-Path -LiteralPath $path).ProviderPath; Version = $pythonVersion }
         }
+        $attempts += "$path (exit $($probe.ExitCode)): $($versionText.Trim())"
     }
-    throw 'Python 3.11 or newer not found. Install it from python.org or supply its executable with -PythonPath.'
+    $detail = if ($attempts.Count) { "`nChecked:`n" + ($attempts -join "`n") } else { '' }
+    throw ("Python 3.11 or newer not found. Install it from python.org or supply its executable with -PythonPath." + $detail)
 }
 
 function Convert-CMakePath([string]$Path) {
@@ -174,6 +222,7 @@ function Invoke-LoggedBuild([string]$Exe, [string[]]$Arguments, [string]$Log) {
     $previous = $ErrorActionPreference
     try {
         $ErrorActionPreference = 'Continue'
+        $global:LASTEXITCODE = -1
         & $Exe @Arguments 2>&1 | Tee-Object -FilePath $Log | Out-Host
         $result = $LASTEXITCODE
     } finally { $ErrorActionPreference = $previous }
@@ -242,9 +291,10 @@ exit /b 1
 function Get-EngineIdentity([string]$Path) {
     $git = @(Get-ApplicationPaths 'git.exe' | Select-Object -First 1)
     if ($git.Count -eq 0 -or !(Test-Path -LiteralPath (Join-Path $Path '.git'))) { return 'unrecorded' }
-    $rev = & $git[0] -C $Path rev-parse HEAD 2>$null
-    if ($LASTEXITCODE -ne 0 -or $rev -notmatch '^[0-9a-f]{40}$') { return 'unrecorded' }
-    return [string]$rev
+    $probe = Invoke-ToolProbe $git[0] @('-C',$Path,'rev-parse','HEAD')
+    $rev = $probe.Output.Trim()
+    if ($probe.ExitCode -ne 0 -or $rev -notmatch '^[0-9a-f]{40}$') { return 'unrecorded' }
+    return $rev
 }
 
 $RunRoot = $null
@@ -255,7 +305,7 @@ try {
     if (!(Test-Path -LiteralPath $catalogPath -PathType Leaf) -or !(Test-Path -LiteralPath $mappedPath -PathType Leaf)) {
         throw 'Extract the complete widescreen preview branch ZIP before starting setup.'
     }
-    Write-Host 'Harikiri Saisei - experimental mapped 16:9 test' -ForegroundColor Cyan
+    Write-Host 'Harikiri Saisei - experimental mapped 16:9 test (setup revision 2)' -ForegroundColor Cyan
     Write-Host 'This builds locally into an isolated folder. Existing games and saves are not changed.'
     Write-Host 'Recommended first test: the original Kyuukyoku Harikiri Stadium.'
     if (!$RomPath) { $RomPath = Select-OriginalRom }
@@ -362,6 +412,7 @@ try {
     Write-TestLaunchers $RunRoot $game.title
     [ordered]@{
         version='1.0.0-widescreen-preview'
+        setupRevision=2
         game=$game.id
         title=$game.title
         romSHA256=$game.sha256
@@ -389,6 +440,9 @@ try {
 } catch {
     Write-Host ''
     Write-Host $_.Exception.Message -ForegroundColor Red
+    if ($_.InvocationInfo -and $_.InvocationInfo.ScriptLineNumber) {
+        Write-Host ("Setup source line: " + $_.InvocationInfo.ScriptLineNumber)
+    }
     if ($RunRoot) { Write-Host "Private build files and logs are in: $RunRoot" }
     exit 1
 }
