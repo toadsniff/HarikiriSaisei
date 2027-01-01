@@ -1,0 +1,7 @@
+# Private build inputs and generated outputs: never commit these.
+out/
+files.zip
+Payload/common/DisplaySettings.exe
+Payload/common/runtime/assets/
+Payload/common/runtime/*.dll
+Payload/*/runtime/

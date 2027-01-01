@@ -1,24 +1,29 @@
-# Harikiri Saisei Koushien Installer Patch v1.4.0 (PRIVATE TEST)
+# Harikiri Saisei | ハリキリ再生
 
-The attached .txt files were treated as PowerShell source. The two replacement .ps1 files preserve the uploaded WSF/PowerShell build architecture.
+A native Windows recompilation project for the five Kyuukyoku Harikiri Famicom baseball games, built on NESRecomp and recomp-ui.
 
-## Install into project
-1. Back up `Installer/Build-PortableLauncher.ps1` and `Installer/Install-HarikiriSaisei.ps1` outside the repository.
-2. Replace those two files with the corresponding `*-v1.4-Koushien.ps1` contents, renaming them to their original names.
-3. Keep the existing `Installer/HarikiriSaisei.wsf` and `games.json`.
-4. Keep the private verified Koshien seed in `_local_inventory/koshien-divergence/installer-private-candidate/game.sav.template.bin` (5,120 bytes; SHA256 e375e34eba8891301418c416aec1ae0b32feaf9c8d4ccbcc0ced9f02d7d45d1c). Never add it to Git.
-5. Run the WSF installer and choose a NEW EMPTY test destination for Koshien. Do not overwrite known-good builds or saves.
+## Offline installer — v1.0 release preparation
 
-## Intended layout
-- Root `Koushien.exe`, `DisplaySettings.exe`, `config.ini`, `installation.json`, `saves/game.sav`.
-- `runtime/runtime.exe` and DLLs. No extra internal launcher or settings executable.
-- `Koushien.exe` remains a ROM-bearing **private** launcher: it embeds the user-supplied ROM, extracts it temporarily, and starts the native runtime with NESRECOMP_NO_LAUNCHER=1. This is ROM-free for the user after installation, NOT ROM-free for public redistribution. Never publish this generated executable.
+The new offline installer uses precompiled runtimes. Players no longer need a Visual Studio, CMake or Python installation. It requires 64-bit Windows, .NET Framework 4.8, and the player's own matching ROM.
 
-## Tests and limitations
-- The launcher uses the existing GUI `winexe` build and `CreateNoWindow=true`; no-terminal behavior needs Windows visual verification.
-- The settings executable is preserved in behavior but renamed; it delegates to `Koushien.exe`.
-- Native runtime is renamed `runtime.exe`; its working directory remains the installation root to preserve `saves/game.sav` and `config.ini` resolution.
-- The private Koshien save seed has the experimentally successful byte at 0x13FD changed to 0x4B before installation completion. Verify gameplay, save persistence, and no warp.
-- Other four games: the uploaded installer is shared; this revision uses the Koushien.exe filename globally and is **Koshien-only**, not ready for the five-game release. Do not use it to install other games.
-- No Windows compilation or gameplay validation performed in this environment. If compilation fails, retain logs and restore the backed-up scripts.
-- Defender detections must be investigated, never bypassed.
+The project maintainer successfully tested the 1.0 RC2 installer on another Windows PC. The source and release evidence are now tracked separately from the original developer build workflow.
+
+- [Offline installer source and installation guide](Installer/Offline/README.md)
+- [v1.0.0 release preparation, checksum, and validation status](Installer/Offline/RELEASE-1.0.0.md)
+- [GitHub releases](https://github.com/toadsniff/HarikiriSaisei/releases)
+
+## Games
+
+- Kyuukyoku Harikiri Stadium
+- Kyuukyoku Harikiri Stadium '88
+- Kyuukyoku Harikiri Stadium: Heisei Gannen Ban
+- Kyuukyoku Harikiri Stadium 3
+- Kyuukyoku Harikiri Koushien
+
+## Development
+
+The original [native build installer](Installer/) and its catalog remain in place for developer work. The offline installer is in [Installer/Offline](Installer/Offline/); its private runtime payload is maintained separately. No ROMs, private saves, ROM-bearing launchers or compiled runtime payloads are included in this source checkpoint. The previous Koushien-specific README remains available in [the preceding commit](https://github.com/toadsniff/HarikiriSaisei/blob/7c9ec3c087a629beb12b3feed870cea9fd24e56f/Readme.md).
+
+Runtime project: [NESRecomp](https://github.com/RetroPortingToolKit/nesrecomp) | [Harikiri fork](https://github.com/toadsniff/nesrecomp). The complete runtime-to-source alignment of the offline payload is not yet verified.
+
+The project does not distribute ROMs. Public binary distribution is pending a review of compiled code, save initializer and component redistribution rights.

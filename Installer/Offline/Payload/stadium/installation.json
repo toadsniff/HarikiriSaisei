@@ -1,0 +1,18 @@
+{
+  "runtimeFiles": [
+    "concrt140.dll",
+    "msvcp140.dll",
+    "msvcp140_1.dll",
+    "msvcp140_2.dll",
+    "msvcp140_atomic_wait.dll",
+    "msvcp140_codecvt_ids.dll",
+    "SDL2.dll",
+    "vcruntime140.dll",
+    "vcruntime140_1.dll"
+  ],
+  "exeSHA256": "6b751394be116d32606805f46b5c3d357181a91cbe78864153f94acbd22b6869",
+  "romSHA256": "4a7025085629a62c4efea7a5e7985deaabc1e8df339fb6f65f8cd291b4105fa8",
+  "game": "stadium",
+  "gameplayVerified": false,
+  "version": "1.0.0-rc2"
+}

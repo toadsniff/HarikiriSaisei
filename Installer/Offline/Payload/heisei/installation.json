@@ -1,0 +1,18 @@
+{
+  "runtimeFiles": [
+    "concrt140.dll",
+    "msvcp140.dll",
+    "msvcp140_1.dll",
+    "msvcp140_2.dll",
+    "msvcp140_atomic_wait.dll",
+    "msvcp140_codecvt_ids.dll",
+    "SDL2.dll",
+    "vcruntime140.dll",
+    "vcruntime140_1.dll"
+  ],
+  "exeSHA256": "014ffd3231ab0ce37a82c4ba0004920f09855b340523f5bc0c956c24ca8689e6",
+  "romSHA256": "f6db54cc000dda70ab06c0153b3e957d89ea641e49d8e0b0cb0c7658af0f3da7",
+  "game": "heisei",
+  "gameplayVerified": false,
+  "version": "1.0.0-rc2"
+}
