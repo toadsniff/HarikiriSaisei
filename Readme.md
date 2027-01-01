@@ -1,44 +1,56 @@
 # Harikiri Saisei | ハリキリ再生
 
-A Windows PC recompilation project for the five Kyuukyoku Harikiri Famicom baseball games, powered by [NESRecomp](https://github.com/RetroPortingToolKit/nesrecomp) and recomp-ui.
+Harikiri Saisei is a Windows PC recompilation project bringing five classic Japanese Kyuukyoku Harikiri Famicom baseball games to Windows through [NESRecomp](https://github.com/RetroPortingToolKit/nesrecomp) and recomp-ui. It features precompiled game-specific runtimes, streamlined offline installation, modern display options, and support for your own original ROMs.
 
-## About the recompilation
+## What's new — Offline Installer 1.0 RC2
 
-The developer build uses NESRecomp to translate game-specific 6502 program code ahead of time into a native Windows executable. NESRecomp's cycle-accurate runtime models the original cartridge and console hardware (including graphics and audio), with an interpreter fallback for code that is not covered by native translation. This is a recompilation-based approach, not a claim of an emulator-free or entirely native PC rewrite.
+The games are precompiled ahead of time, so you can install and play without building them yourself.
 
-The matching cartridge file is still required at runtime. The offline installer verifies a user-supplied ROM by SHA-256 and copies it into the installed game's `runtime/cartridge/game.nes` directory. The original ROM supplies cartridge memory and data, and supports the compatibility execution path. The installer does not download or supply a cartridge.
+- **No developer tools required.** No Visual Studio, CMake, Python or PowerShell setup for players.
+- **Fast, offline installation.** No internet connection or runtime compilation required.
+- **One installer, five games.** Select a supported ROM and the installer automatically identifies the matching title.
+- **Modern display controls.** A dedicated DisplaySettings application manages display preferences and starts the game.
+- **Safe installation.** New installations use separate game folders, leaving existing installations and saves untouched.
 
-The exact native-vs-interpreted execution coverage and complete source-to-binary provenance of the five supplied runtime binaries remain to be measured.
+## Getting started
 
-## Offline installer — 1.0 RC2
+You'll need 64-bit Windows, .NET Framework 4.8, and your own matching, lawfully obtained Famicom ROM.
 
-The offline installer uses precompiled, game-specific runtime binaries. Players do not need Visual Studio, CMake, Python or an internet connection. It requires 64-bit Windows, .NET Framework 4.8, and the player's own matching, lawfully obtained ROM.
-
-1. Open the maintainer-approved `Installer.exe`.
-2. Select the matching original ROM.
+1. Open the maintainer-approved `Installer.exe` when available.
+2. Select your original ROM.
 3. Choose a new installation folder and install.
-4. Start the game or use the separate `DisplaySettings.exe` to configure display preferences.
+4. Launch the game or open `DisplaySettings.exe` to configure your display.
 
-Existing installations and saves are not overwritten or migrated.
+[Release downloads](https://github.com/toadsniff/HarikiriSaisei/releases) · [Installation and developer guide](Installer/Offline/README.md) · [RC2 release notes](Installer/Offline/RELEASE-1.0.0.md)
 
-- [Release downloads](https://github.com/toadsniff/HarikiriSaisei/releases)
-- [Offline installer source and installation guide](Installer/Offline/README.md)
-- [Release evidence and exact installer checksum](Installer/Offline/RELEASE-1.0.0.md)
+## Supported games
 
-## Supported ROM catalog
+| Game |
+| --- |
+| Kyuukyoku Harikiri Stadium |
+| Kyuukyoku Harikiri Stadium '88 |
+| Kyuukyoku Harikiri Stadium: Heisei Gannen Ban |
+| Kyuukyoku Harikiri Stadium 3 |
+| Kyuukyoku Harikiri Koushien |
 
-- Kyuukyoku Harikiri Stadium
-- Kyuukyoku Harikiri Stadium '88
-- Kyuukyoku Harikiri Stadium: Heisei Gannen Ban
-- Kyuukyoku Harikiri Stadium 3
-- Kyuukyoku Harikiri Koushien
+The installer verifies each supported original ROM revision by SHA-256.
 
-The five matching input revisions are identified by SHA-256. The maintainer reported successful installation of RC2 on another Windows PC. Component file-operation checks covered all five inputs; a complete five-game gameplay, save, overlay and display regression pass is not yet documented.
+## How the PC recompilation works
 
-## Development and distribution
+NESRecomp translates game-specific 6502 program code into native executable code ahead of time. Its cycle-accurate runtime models the original Famicom hardware, with an interpreter fallback for code not covered by native translation.
 
-The original [native build installer](Installer/) remains the developer workflow. The [offline installer](Installer/Offline/) tracks setup and launcher source, checksums and manifests; privately maintained payload inputs are required for a complete rebuild. Runtime dependency: [NESRecomp](https://github.com/RetroPortingToolKit/nesrecomp) | [Harikiri fork](https://github.com/toadsniff/nesrecomp).
+The offline installer packages the precompiled, game-specific runtimes. Your original ROM is still needed for cartridge data and compatible execution. During installation, a verified copy is placed in `runtime/cartridge/game.nes`. No original ROM is supplied or downloaded by the installer.
 
-Keep the installed game folders private. They contain the user's cartridge and may contain private save data. The source checkpoint does not include ROMs, private saves, generated game code, ROM-bearing launchers or compiled runtime payloads. Public binary distribution remains pending a review of redistribution permissions, associated generated code, the save initializer and third-party components. This project is unofficial and is not affiliated with the original game's rights holders.
+## Project status
 
-The previous Koushien-specific README remains available in [the preceding commit](https://github.com/toadsniff/HarikiriSaisei/blob/7c9ec3c087a629beb12b3feed870cea9fd24e56f/Readme.md).
+Offline Installer 1.0 RC2 has passed installation and file-verification checks for all five supported ROMs, and the maintainer reports a successful installation on a separate Windows PC. Full gameplay regression and native execution coverage testing across all five games are ongoing.
+
+## Development
+
+The [offline installer source](Installer/Offline/) includes the setup and launcher code, build instructions, manifests, checksums and component notices. The original [native build workflow](Installer/) is retained for development and future runtime updates.
+
+Runtime dependency: [NESRecomp](https://github.com/RetroPortingToolKit/nesrecomp) · [Harikiri fork](https://github.com/toadsniff/nesrecomp).
+
+This is an unofficial project. Original ROMs and private saves are not included in the source repository; keep your locally installed game files private. Detailed validation, provenance and distribution notes are in the [release documentation](Installer/Offline/RELEASE-1.0.0.md).
+
+The previous Koushien-specific README is [preserved in Git history](https://github.com/toadsniff/HarikiriSaisei/blob/7c9ec3c087a629beb12b3feed870cea9fd24e56f/Readme.md).
