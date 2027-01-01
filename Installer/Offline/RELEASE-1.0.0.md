@@ -32,3 +32,9 @@ On Windows, verify the downloaded file using `Get-FileHash -Algorithm SHA256 -Li
 ## Distribution gate
 
 The executable is not included in this source commit. The maintainer must review redistribution permissions for all included native and third-party components, ROM-derived compiled code and the private Koushien initializer. A ROM hash check and the absence of complete ROM files do not alone establish permission to distribute ROM-derived code. Do not publish private generated content or live saves. Once cleared, attach the exact checksum-matching installer as a GitHub Release asset rather than committing it into Git history. If a code-signing signature is applied, document and verify the new checksum.
+
+## Architecture clarification
+
+The NESRecomp cycle backend builds game-specific native code but retains emulated cartridge/console hardware and interpreter fallback. The installed `runtime/cartridge/game.nes` is copied from the player's verified input, not downloaded or bundled as a standalone cartridge by Setup. The ROM is required by the runtime, which loads the cartridge and checks its identity. Native execution coverage has not been measured on all five release binaries; "fully native" or "no CPU emulation" would be unverified claims.
+
+Local comparison of the exact RC2 payload against the five matching cartridge inputs found no complete matching ROM image or identical nonconstant 1 KiB cartridge blocks in the corresponding native runtime binaries. This limited check does not establish redistribution permission or exclude smaller embedded constants and ROM-derived translated code. The private payload and generated game installation remain distinct from the source-only checkpoint.
