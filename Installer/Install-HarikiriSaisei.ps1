@@ -500,11 +500,13 @@ if((Get-FileHash -LiteralPath $script:rom -Algorithm SHA256).Hash.ToLowerInvaria
   $stage=Join-Path $script:root ('_local_builds\install-'+[guid]::NewGuid().ToString('N'))
   $src=Join-Path $stage 'source';$build=Join-Path $stage 'build'
   New-Item -ItemType Directory -Force -Path $src|Out-Null
+  Copy-Item -LiteralPath (Join-Path $script:base "Widescreen/Mapped.c") -Destination $src -ErrorAction Stop
   $cmakeText=@"
 cmake_minimum_required(VERSION 3.20)
 project(Harikiri_$id LANGUAGES C CXX)
 include("$($module.Replace('\','/'))")
 nesrecomp_add_cycle_game(harikiri_$id ROM "$($script:rom.Replace('\','/'))" GAME_ID "$id" REGION NTSC)
+target_sources(harikiri_$id PRIVATE Mapped.c)
 "@
   [IO.File]::WriteAllText((Join-Path $src 'CMakeLists.txt'),$cmakeText)
   Set-HarikiriActivity $true 'Configuring recompilation...'
